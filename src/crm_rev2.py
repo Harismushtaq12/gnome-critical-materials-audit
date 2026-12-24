@@ -962,3 +962,155 @@ def radius_regression_robustness(n7, fine=None):
     for e in sorted(set(nosc(base).element)):
         fit(nosc(base[base.element != e]), SHANNON_CN8_3PLUS, f"leave out {e}")
     return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N25  metal-only sub-types against larger computed references (other databases, computed MP)
+# --------------------------------------------------------------------------------------
+def metal_only_vs_computed(mf):
+    m = mf.copy()
+    m.loc[m.group.str.startswith("EXT_"), "group"] = "other databases"
+    out = []
+    for ref in ("MP_known", "MP_theoretical", "other databases"):
+        r = metal_only_breakdown(m, n_list=(3, 4, 5), ref=ref)
+        out.append(r.assign(reference=ref))
+    return pd.concat(out, ignore_index=True)
+
+
+# --------------------------------------------------------------------------------------
+# N26  how densely rare-earth skeletons are filled: robustness and computed controls
+# --------------------------------------------------------------------------------------
+def skeleton_density_robust(mk, seed=0):
+    rng = np.random.default_rng(seed)
+    d = mk.copy()
+    d.loc[d.group.str.startswith("EXT_"), "group"] = "other databases"
+    els = pd.Series(d["elements"].unique())
+    d["_sys_key"] = d["elements"].map(dict(zip(els, els.map(lambda s: ",".join(sorted(s.split(",")))))))
+    rows = []
+    for g in ("GNoME", "MP_known", "MP_theoretical", "other databases"):
+        x = d[d.group == g]
+        if not len(x):
+            continue
+        for lab, sub in (("rare earth", x[x.has_ree.astype(bool)]), ("no rare earth", x[~x.has_ree.astype(bool)])):
+            sk = sub.groupby("_fam_key").agg(systems=("_sys_key", "nunique"), compounds=("_sys_key", "size"))
+            c = sk.compounds.sort_values()
+            k = int(0.05 * len(c))
+            rows.append(dict(group=g, skeletons=lab, n_skeletons=len(sk), n_compounds=len(sub), mean_compounds=c.mean(), median_compounds=c.median(),
+                             p90_compounds=c.quantile(0.9), trimmed_mean_5pct=c.iloc[k:len(c) - k].mean() if len(c) > 20 else np.nan,
+                             mean_systems=sk.systems.mean(), share_skeletons_ge10=(c >= 10).mean()))
+    # size-matched: subsample GNoME rare-earth compounds to the known count, 20 times
+    g = d[(d.group == "GNoME") & d.has_ree.astype(bool)]; k = d[(d.group == "MP_known") & d.has_ree.astype(bool)]
+    vals = []
+    for _ in range(20):
+        s = g.iloc[rng.choice(len(g), len(k), replace=False)]
+        vals.append(s.groupby("_fam_key").size().mean())
+    rows.append(dict(group="GNoME, subsampled to known size (20 draws)", skeletons="rare earth", n_compounds=len(k),
+                     mean_compounds=float(np.mean(vals)), p90_compounds=float(np.std(vals))))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N27  template pairs with intervals, including Y against La, Ce and Gd
+# --------------------------------------------------------------------------------------
+def template_pairs_ci(mk, ref="MP_known", target="GNoME"):
+    d = mk[mk.group.isin([target, ref]) & mk.has_ree.astype(bool)].copy()
+    n_re = d["elements"].map(lambda s: sum(e in REE for e in s.split(",")))
+    one = d[n_re == 1].copy(); one["_re"] = one["elements"].map(lambda s: next(e for e in s.split(",") if e in REE))
+    tmpl = {g: one[one.group == g].groupby("_ln_key")["_re"].apply(set) for g in (target, ref)}
+    pairs = [("Tb", "Gd"), ("Ho", "Y"), ("Dy", "Y"), ("Er", "Y"), ("Lu", "Y"), ("Nd", "La"), ("Sm", "Gd"),
+             ("Y", "La"), ("Y", "Gd"), ("Y", "Ce"), ("Ho", "Gd"), ("Pr", "La"), ("Pr", "Ce")]
+    rows = []
+    for a, b in pairs:
+        c = {}
+        for g in (target, ref):
+            t = tmpl[g]; ha, hb = t.map(lambda x: a in x), t.map(lambda x: b in x)
+            c[g] = (int((ha & ~hb).sum()), int((hb & ~ha).sum()), int((ha & hb).sum()))
+        (a1, b1, _), (a0, b0, _) = c[target], c[ref]
+        orr = (a1 / b1) / (a0 / b0) if min(a1, b1, a0, b0) > 0 else np.nan
+        se = math.sqrt(1 / a1 + 1 / b1 + 1 / a0 + 1 / b0) if min(a1, b1, a0, b0) > 0 else np.nan
+        rows.append(dict(pair=f"{a} vs {b}", gnome_only_a=a1, gnome_only_b=b1, gnome_both=c[target][2], known_only_a=a0, known_only_b=b0,
+                         known_both=c[ref][2], gnome_ratio=a1 / b1 if b1 else np.nan, known_ratio=a0 / b0 if b0 else np.nan,
+                         fold=orr, ci_low=orr * math.exp(-1.96 * se) if se == se else np.nan, ci_high=orr * math.exp(1.96 * se) if se == se else np.nan))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N28  near-hull odds for compounds with a single rare earth, element by element
+# --------------------------------------------------------------------------------------
+def stability_single_re(mf, margin_col="e_decomp_mp", thr_meV=25.0, strata="s_n5_class"):
+    g = mf[mf.group == "GNoME"].dropna(subset=[margin_col]).copy()
+    n_re = g["elements"].map(lambda s: sum(e in REE for e in s.split(",")))
+    g = g[n_re <= 1].copy()
+    g["_re"] = g["elements"].map(lambda s: next((e for e in s.split(",") if e in REE), "none"))
+    g["near"] = (-1000 * g[margin_col].astype(float)) < thr_meV
+    rows = []
+    for e in sorted(set(g._re) - {"none"}):
+        y = g[g._re.isin([e, "none"])].copy(); y["flag"] = y._re == e
+        o, lo, hi = mh_or(y, "flag", "near", strata)
+        rows.append(dict(element=e, re_class=re_class(e), n=int(y.flag.sum()), or_near_vs_no_re=o, ci_low=lo, ci_high=hi))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N29  hold-threshold sweep with the calibrated supply flag
+# --------------------------------------------------------------------------------------
+def hold_sweep(master, G, egj, app_perf, perf_fn, conf_col, margin_col="e_decomp_mp", thresholds=(0, 5, 10, 25, 50), conf_min=0.5, trim_top=0.01):
+    known = master[master.group == "MP_known"]; q90 = float(known["hhi_new"].astype(float).dropna().quantile(0.90))
+    rows = []
+    g = G.dropna(subset=[margin_col])
+    add = G[["gnome_id", "has_f_in_core", margin_col] + [c for c in ("conc_frac", "hhi_new") if c in G.columns]]
+    e = egj.drop(columns=[c for c in add.columns if c != "gnome_id" and c in egj.columns]).merge(add, on="gnome_id", how="left")
+    for h in thresholds:
+        lane = pd.Series(lanes_variant(g, margin_col, h, "known q", q90))
+        rows.append(dict(hold_meV=h, set="all GNoME", subset="", share_pass=float((lane == "pass").mean()),
+                         share_hold=float(lane.str.startswith("hold").mean())))
+        for (app, sub), d in e.groupby(["application", "subset"]):
+            if app not in app_perf:
+                continue
+            d = d.copy(); d["perf"] = perf_fn(d, app)
+            if conf_col in d.columns:
+                d = d[pd.to_numeric(d[conf_col], errors="coerce") >= conf_min]
+            d = d.dropna(subset=["perf", margin_col]).drop_duplicates("gnome_id")
+            if len(d) < 30:
+                continue
+            d = d[d["perf"] <= d["perf"].quantile(1 - trim_top)].sort_values("perf", ascending=False)
+            d["lane"] = lanes_variant(d, margin_col, h, "known q", q90)
+            allp = d.head(10)["perf"].mean(); passp = d[d.lane == "pass"].head(10)["perf"].mean()
+            rows.append(dict(hold_meV=h, set=app, subset=sub, share_pass=float((d.lane == "pass").mean()),
+                             perf_all=allp, perf_pass=passp, rel_loss=float((allp - passp) / abs(allp)) if allp else np.nan))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N30  a disorder control that is not specific to rare earths: merge 3d transition-metal sites
+# --------------------------------------------------------------------------------------
+TM3D = {"Cr", "Mn", "Fe", "Co", "Ni"}
+
+
+def merged_key_tm(comp_str):
+    c = ca.parse_composition(comp_str); out = {}
+    for e, v in c.items():
+        k = "TM" if e in TM3D else e
+        out[k] = out.get(k, 0.0) + v
+    tot = sum(out.values())
+    return ";".join(sorted(f"{e}:{v / tot:.4f}" for e, v in out.items()))
+
+
+def tm_merge_control(mf, ref="MP_known", target="GNoME", min_ref=100, strata="s_n5_class"):
+    d = mf[mf.group.isin([target, ref])].copy()
+    comp = pd.Series(d["composition"].unique())
+    d["_tkey"] = d["composition"].map(dict(zip(comp, comp.map(merged_key_tm))))
+    agg = {m: "max" for m in ("has_ree", "has_f_in_core", "has_pgm")}
+    agg.update({"crm_eu_atom": "mean", strata: "first"})
+    u = d.groupby(["group", "_tkey"]).agg(agg).reset_index()
+    for m in ("has_ree", "has_f_in_core", "has_pgm"):
+        u[m] = u[m].astype(bool)
+    ok = rv.support_types(u, ref, min_ref, strata)
+    rows = []
+    for lab, src in (("every entry", d), ("3d transition-metal sites merged (Cr, Mn, Fe, Co, Ni)", u)):
+        T = src[(src.group == target) & src[strata].isin(ok)]; R = src[(src.group == ref) & src[strata].isin(ok)]
+        for m in METRICS:
+            r = rv.matched_gap(T, R, m, strata)
+            if r:
+                rows.append(dict(counting=lab, n_target_total=int((src.group == target).sum()), **r))
+    return pd.DataFrame(rows)
