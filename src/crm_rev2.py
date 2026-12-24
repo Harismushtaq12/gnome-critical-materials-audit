@@ -505,3 +505,100 @@ def add_alt_risk(egj):
         return pd.Series({"ree_pgm_atom": rp, "eu_wo_ion": eu})
     e[["ree_pgm_atom", "eu_wo_ion"]] = e.apply(f, axis=1)
     return e
+
+
+# --------------------------------------------------------------------------------------
+# N10  real chemical systems (exact element set) counted once; N11 Pt-group-only template
+# --------------------------------------------------------------------------------------
+def pgm_key(comp_str):
+    """Template with only the Pt-group metals swapped (stoichiometry kept)."""
+    c = ca.parse_composition(comp_str)
+    return ";".join(sorted(f"{'Pg' if e in rv.PGM else e}:{v:g}" for e, v in c.items()))
+
+
+def system_and_pgm_weighting(mk, ref="MP_known", target="GNoME", min_ref=100, strata="s_n5_class", n_boot=1000, seed=0):
+    ok = rv.support_types(mk, ref, min_ref, strata)
+    d = mk[mk.group.isin([target, ref]) & mk[strata].isin(ok)].copy()
+    els = pd.Series(d["elements"].unique())
+    d["_sys_key"] = d["elements"].map(dict(zip(els, els.map(lambda s: ",".join(sorted(s.split(",")))))))
+    comp = pd.Series(d["composition"].unique())
+    d["_pgm_key"] = d["composition"].map(dict(zip(comp, comp.map(pgm_key))))
+    rows = []
+    for key, lab in (("_sys_key", "real chemical system (exact element set)"), ("_pgm_key", "Pt-group template (Pt-group metals swapped)"),
+                     ("_fam_key", "skeleton (rare earths and Pt-group metals each one symbol)")):
+        d["_w"] = 1.0 / d.groupby(["group", key])[key].transform("size")
+        for m in METRICS:
+            r = _weighted_gap_boot(d, m, strata, "_w", key, target, ref, n_boot, seed)
+            rows.append(dict(family_key=lab, weighting="each family once", n_families_target=int(d[d.group == target][key].nunique()),
+                             n_families_ref=int(d[d.group == ref][key].nunique()), **r))
+    # how many real rare-earth systems per rare-earth skeleton, and how many different rare earths per skeleton
+    re_d = d[d.has_ree]
+    sk = re_d.groupby(["group", "_fam_key"]).agg(systems=("_sys_key", "nunique"), compounds=("_sys_key", "size"))
+    sk_stats = sk.groupby("group").agg(skeletons=("systems", "size"), mean_systems=("systems", "mean"),
+                                       mean_compounds=("compounds", "mean")).reset_index()
+    return pd.DataFrame(rows), sk_stats
+
+
+# --------------------------------------------------------------------------------------
+# N12  compounds with two or more different rare earths
+# --------------------------------------------------------------------------------------
+def multi_re(mf, ref="MP_known", target="GNoME", min_ref=100, strata="s_n5_class"):
+    d = mf[mf.group.isin([target, ref, "MP_theoretical", "EXT_CODED", "EXT_MP"])].copy()
+    d["n_re"] = d["elements"].map(lambda s: sum(e in REE for e in s.split(",")))
+    rows = []
+    for g, x in d[d.has_ree].groupby("group"):
+        vc = x["n_re"].value_counts(normalize=True)
+        rows.append(dict(view="share of rare-earth compounds", group=g, n_re_compounds=len(x),
+                         share_1=vc.get(1, 0.0), share_2=vc.get(2, 0.0), share_3plus=float(vc[vc.index >= 3].sum())))
+    ok = rv.support_types(d, ref, min_ref, strata)
+    dd = d[d[strata].isin(ok) & d.has_ree].assign(multi=lambda x: (x.n_re >= 2).astype(float))
+    r = rv.matched_gap(dd[dd.group == target], dd[dd.group == ref], "multi", strata)
+    if r:
+        rows.append(dict(view="matched share with >=2 rare earths (common support)", group=target, **r))
+    for sub, x in d[(d.group == target) & (d.s_n5_class == "4_intermetallic") & d.has_ree].groupby("chem_sub"):
+        rows.append(dict(view="GNoME 4-element metal-only, share with >=2 rare earths", group=sub, n_re_compounds=len(x),
+                         share_2=float((x.n_re >= 2).mean())))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N14  twins: the same composition template with two different rare earths
+# --------------------------------------------------------------------------------------
+TWIN_PAIRS = [("Gd", "Tb"), ("Gd", "Dy"), ("Eu", "Sm"), ("La", "Pr"), ("Ce", "Pr"), ("Y", "Ho"), ("Y", "Dy"), ("Gd", "Y")]
+
+
+def twins(mk, margin_col="e_decomp_mp"):
+    """For one-rare-earth templates that exist with both elements of a pair: compare energies.
+    MP entries: energy above the MP hull (e_hull_mp, eV/atom). GNoME entries: MP-hull margin."""
+    from scipy.stats import wilcoxon
+    d = mk[mk.has_ree].copy()
+    n_re = d["elements"].map(lambda s: sum(e in REE for e in s.split(",")))
+    d = d[n_re == 1].copy()
+    d["_re"] = d["elements"].map(lambda s: next(e for e in s.split(",") if e in REE))
+    rows = []
+    sets = {"MP (known + computed), energy above hull": (d[d.group.isin(["MP_known", "MP_theoretical"])], "e_hull_mp", 1000.0),
+            "GNoME, distance below MP hull": (d[d.group == "GNoME"], margin_col, -1000.0)}
+    for lab, (x, col, sc) in sets.items():
+        if col not in x.columns:
+            continue
+        pv = x.assign(_v=x[col].astype(float) * sc).pivot_table(index="_ln_key", columns="_re", values="_v", aggfunc="min")
+        for a, b in TWIN_PAIRS:
+            if a in pv.columns and b in pv.columns:
+                both = pv[[a, b]].dropna()
+                if len(both) >= 5:
+                    diff = both[a] - both[b]
+                    p = wilcoxon(both[a], both[b]).pvalue if (diff != 0).any() else np.nan
+                    rows.append(dict(set=lab, pair=f"{a} vs {b}", n_twins=len(both), median_a=float(both[a].median()),
+                                     median_b=float(both[b].median()), median_diff_meV=float(diff.median()),
+                                     share_a_higher=float((diff > 0).mean()), wilcoxon_p=p))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N15  the same element ratios for the other computed databases
+# --------------------------------------------------------------------------------------
+def ratios_for_group(mf, group, n_boot=200, seed=0):
+    m = mf[mf.group.isin([group, "MP_known"])].copy()
+    m["group"] = m["group"].replace({group: "GNoME"})
+    r = rv.element_ratios_type_matched(m, n_boot=n_boot, seed=seed)
+    return r.assign(target_group=group)
