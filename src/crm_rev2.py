@@ -626,3 +626,116 @@ def radius_regression(n7):
                 rows.append(dict(sample=lab, model="+".join(cols), term=c, coef=m.params[c], se=m.bse[c], p=m.pvalues[c],
                                  ci_low=ci.loc[c, 0], ci_high=ci.loc[c, 1], r2=m.rsquared, n=len(d)))
     return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N16  calibrated screening lanes: thresholds set against known materials
+# --------------------------------------------------------------------------------------
+def lanes_variant(df, margin_col, hold_meV, flag_rule, k_cut=None):
+    margin = -1000 * df[margin_col].astype(float) if margin_col in df.columns else pd.Series(np.nan, index=df.index)
+    hold = df["has_f_in_core"].astype(bool) & (margin < hold_meV)
+    eu = df["crm_eu_atom"].astype(float); k = df["conc_frac"].astype(float).fillna(0) if "conc_frac" in df.columns else eu * 0
+    if flag_rule == "standard":
+        flag = (eu >= HIGH_RISK) | (k >= 0.5)
+    elif flag_rule == "both":
+        flag = (eu >= HIGH_RISK) & (k >= 0.5)
+    else:                                   # "known q": compound HHI above a quantile of known materials
+        flag = df["hhi_new"].astype(float).fillna(0) > k_cut
+    return np.select([hold & flag, hold, flag], ["hold + supply flag", "hold", "supply flag"], "pass")
+
+
+def calibrated_lanes(master, G, egj=None, app_perf=None, perf_fn=None, conf_col=None, margin_col="e_decomp_mp",
+                     conf_min=0.5, trim_top=0.01):
+    known = master[master.group == "MP_known"]
+    q90 = float(known["hhi_new"].astype(float).dropna().quantile(0.90))
+    q75 = float(known["hhi_new"].astype(float).dropna().quantile(0.75))
+    variants = [("standard (paper)", 25.0, "standard", None),
+                ("strict: margin < 10 meV, EU and K both high", 10.0, "both", None),
+                (f"calibrated: margin < 10 meV, HHI above known 90th pct ({q90:.0f})", 10.0, "known q", q90),
+                (f"calibrated: margin < 10 meV, HHI above known 75th pct ({q75:.0f})", 10.0, "known q", q75)]
+    rows = []
+    g = G.dropna(subset=[margin_col])
+    for lab, h, rule, kc in variants:
+        lane = pd.Series(lanes_variant(g, margin_col, h, rule, kc))
+        for l, s in lane.value_counts(normalize=True).items():
+            rows.append(dict(variant=lab, set="all GNoME", subset="", lane=l, share=s, n=len(g)))
+        kl = pd.Series(lanes_variant(known.assign(has_f_in_core=False), margin_col, h, rule, kc))
+        rows.append(dict(variant=lab, set="known materials (flag only)", subset="", lane="supply flag",
+                         share=float((kl != "pass").mean()), n=len(known)))
+        if egj is None:
+            continue
+        add = G[["gnome_id", "has_f_in_core", margin_col] + [c for c in ("conc_frac", "hhi_new") if c in G.columns]]
+        e = egj.drop(columns=[c for c in add.columns if c != "gnome_id" and c in egj.columns]).merge(add, on="gnome_id", how="left")
+        for (app, sub), d in e.groupby(["application", "subset"]):
+            if app not in app_perf:
+                continue
+            d = d.copy(); d["perf"] = perf_fn(d, app)
+            if conf_col in d.columns:
+                d = d[pd.to_numeric(d[conf_col], errors="coerce") >= conf_min]
+            d = d.dropna(subset=["perf", margin_col]).drop_duplicates("gnome_id")
+            if len(d) < 30:
+                continue
+            d = d[d["perf"] <= d["perf"].quantile(1 - trim_top)].sort_values("perf", ascending=False)
+            d["lane"] = lanes_variant(d, margin_col, h, rule, kc)
+            allp = d.head(10)["perf"].mean(); passp = d[d.lane == "pass"].head(10)["perf"].mean()
+            rows.append(dict(variant=lab, set=app, subset=sub, lane="pass share (all) / top-10 mean all / pass only",
+                             share=float((d.lane == "pass").mean()), n=len(d), perf_all=allp, perf_pass=passp,
+                             share_top10_pass=float((d.head(10).lane == "pass").mean())))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N17  supply concentration (HHI) as a ranking weight
+# --------------------------------------------------------------------------------------
+def hhi_reranking(egj, app_perf, perf_fn, conf_col, lambdas=(0.25, 0.5, 1.0), conf_min=0.5, trim_top=0.01, k=10):
+    """score = z(perf) - lambda * z(HHI) within each shortlist; how much the top 10 change."""
+    rows = []
+    for (app, sub), d in egj.groupby(["application", "subset"]):
+        if app not in app_perf:
+            continue
+        d = d.copy(); d["perf"] = perf_fn(d, app)
+        if conf_col in d.columns:
+            d = d[pd.to_numeric(d[conf_col], errors="coerce") >= conf_min]
+        d = d.dropna(subset=["perf", "hhi_new"]).drop_duplicates("gnome_id")
+        if len(d) < 30:
+            continue
+        d = d[d["perf"] <= d["perf"].quantile(1 - trim_top)]
+        zp = (d.perf - d.perf.mean()) / d.perf.std(); zh = (d.hhi_new - d.hhi_new.mean()) / d.hhi_new.std()
+        top0 = d.loc[zp.sort_values(ascending=False).index[:k]]
+        for lam in lambdas:
+            top = d.loc[(zp - lam * zh).sort_values(ascending=False).index[:k]]
+            rows.append(dict(application=app, subset=sub, n=len(d), lam=lam,
+                             n_changed=int(k - len(set(top.gnome_id) & set(top0.gnome_id))),
+                             hhi_top_before=float(top0.hhi_new.mean()), hhi_top_after=float(top.hhi_new.mean()),
+                             perf_top_before=float(top0.perf.mean()), perf_top_after=float(top.perf.mean()),
+                             eu_top_before=float(top0.crm_eu_atom.mean()), eu_top_after=float(top.crm_eu_atom.mean())))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N18  a structure proxy: compound type x crystal system x formula units per cell (Z)
+# --------------------------------------------------------------------------------------
+def structure_proxy_gaps(mf, ref="MP_known", target="GNoME", cutoffs=(100, 30)):
+    d = mf[mf.group.isin([target, ref])].copy()
+    comp = pd.Series(d["composition"].unique())
+    fa = dict(zip(comp, comp.map(lambda s: sum(ca.parse_composition(s).values()))))
+    z = (pd.to_numeric(d["nsites"], errors="coerce") / d["composition"].map(fa)).round()
+    d["Z"] = z.astype("Int64").astype(str)
+    cs = d["crystal_system"].astype(str)
+    d = d[(cs != "unknown") & (cs != "nan") & (d["Z"] != "<NA>")]
+    keys = {"type x crystal system": d["s_n5_class"] + "|" + cs,
+            "type x crystal system x Z": d["s_n5_class"] + "|" + cs + "|" + d["Z"]}
+    if "spacegroup" in d.columns:
+        keys["type x space group"] = d["s_n5_class"] + "|" + d["spacegroup"].astype(str)
+    rows = []
+    for lab, key in keys.items():
+        d["_k"] = key
+        for c in cutoffs:
+            ok = rv.support_types(d, ref, c, "_k")
+            x = d[d["_k"].isin(ok)]
+            T, R = x[x.group == target], x[x.group == ref]
+            for m in METRICS:
+                r = rv.matched_gap(T, R, m, "_k")
+                if r:
+                    rows.append(dict(strata=lab, min_ref=c, n_types=len(ok), coverage=len(T) / (mf.group == target).sum(), **r))
+    return pd.DataFrame(rows)
