@@ -1,7 +1,7 @@
 # Limits of the study
 
 What this study can and cannot show, and the checks done on each limit. Checks marked R1–R8 were added in the first revision
-(Level 5 of the notebook, run on 10 October 2026), and checks marked N1–N15 for the RSC Advances review
+(Level 5 of the notebook, run on 10 October 2026), and checks marked N1–N18 for the RSC Advances review
 (Level 6, December 2026), all with the same saved data as the paper run.
 
 1. **No lab work.** The study judges which elements materials contain, not whether they can be made.

@@ -43,7 +43,7 @@ often missing.
 
 ### Checks added for the RSC Advances review (December 2026)
 
-Level 6 of the notebook (files `N1` to `N15` in `results/`) adds chemistry and counting checks:
+Level 6 of the notebook (files `N1` to `N18` in `results/`) adds chemistry and counting checks:
 
 - The rare-earth gap remains with finer compound types (+0.220; anion families and metal-only sub-types),
   against known materials that lie on the MP hull (+0.261) and with each real chemical system counted once (+0.191).
@@ -56,8 +56,12 @@ Level 6 of the notebook (files `N1` to `N15` in `results/`) adds chemistry and c
 - In the largest type (4-element metal-only), the excess sits in compounds of metals only, for which only 14 known
   compounds exist.
 - The platinum-group gap stays when Pt-group variants are merged (+0.17) but is close to zero against other databases.
-- Screening lanes (hold / supply flag / pass) cost less than 5% of predicted zT for thermoelectrics but up to 44% of
-  predicted energy density for some cathodes.
+- Screening lanes (hold / supply flag / pass): the standard supply flag also marks 56% of known materials, so lanes
+  calibrated against known materials were added (N16). They pass 71% of GNoME and cost at most 1.3% of the top-10
+  predicted performance in every shortlist except Y cathodes (13%).
+- Supply concentration as a ranking weight (N17): with z(P) − 0.5·z(HHI), the mean HHI of the ten best thermoelectrics
+  falls from 3,000–4,800 to 1,800–2,100 at a 1–7% loss in predicted zT.
+- A structure proxy (compound type × crystal system × formula units per cell, N18) keeps the rare-earth gap at +0.273.
 
 The limits of the study are listed in the paper and in [`docs/LIMITS.md`](docs/LIMITS.md).
 

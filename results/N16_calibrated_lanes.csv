@@ -1,0 +1,89 @@
+variant,set,subset,lane,share,n,perf_all,perf_pass,share_top10_pass
+"standard (paper)",all GNoME,,supply flag,0.4516,554054,,,
+"standard (paper)",all GNoME,,hold + supply flag,0.3627,554054,,,
+"standard (paper)",all GNoME,,pass,0.1399,554054,,,
+"standard (paper)",all GNoME,,hold,0.0456,554054,,,
+"standard (paper)",known materials (flag only),,supply flag,0.5599,49235,,,
+"strict: margin < 10 meV, EU and K both high",all GNoME,,supply flag,0.4295,554054,,,
+"strict: margin < 10 meV, EU and K both high",all GNoME,,pass,0.3735,554054,,,
+"strict: margin < 10 meV, EU and K both high",all GNoME,,hold + supply flag,0.1461,554054,,,
+"strict: margin < 10 meV, EU and K both high",all GNoME,,hold,0.0507,554054,,,
+"strict: margin < 10 meV, EU and K both high",known materials (flag only),,supply flag,0.1830,49235,,,
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",all GNoME,,pass,0.7076,554054,,,
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",all GNoME,,hold,0.1702,554054,,,
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",all GNoME,,supply flag,0.0954,554054,,,
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",all GNoME,,hold + supply flag,0.0266,554054,,,
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",known materials (flag only),,supply flag,0.0993,49235,,,
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",all GNoME,,pass,0.4543,554054,,,
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",all GNoME,,supply flag,0.3487,554054,,,
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",all GNoME,,hold + supply flag,0.1170,554054,,,
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",all GNoME,,hold,0.0798,554054,,,
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",known materials (flag only),,supply flag,0.2482,49235,,,
+"standard (paper)",cathode,Al,pass share (all) / top-10 mean all / pass only,0.1450,5117,903.8588,886.8181,0.7
+"standard (paper)",cathode,Ca,pass share (all) / top-10 mean all / pass only,0.3291,878,1395.3790,1254.9944,0.4
+"standard (paper)",cathode,Cs,pass share (all) / top-10 mean all / pass only,0.5684,3288,510.4122,500.7525,0.4
+"standard (paper)",cathode,K,pass share (all) / top-10 mean all / pass only,0.3641,887,848.0627,579.1134,0.1
+"standard (paper)",cathode,Li,pass share (all) / top-10 mean all / pass only,0.5032,308,1180.4112,1045.1731,0.6
+"standard (paper)",cathode,Mg,pass share (all) / top-10 mean all / pass only,0.2734,735,529.0240,474.2770,0.6
+"standard (paper)",cathode,Na,pass share (all) / top-10 mean all / pass only,0.5856,514,680.7285,670.9681,0.8
+"standard (paper)",cathode,Rb,pass share (all) / top-10 mean all / pass only,0.5822,2480,512.2553,474.4361,0.5
+"standard (paper)",cathode,Y,pass share (all) / top-10 mean all / pass only,0.1786,1774,1463.8062,824.4300,0.0
+"standard (paper)",perovskite,mixed,pass share (all) / top-10 mean all / pass only,0.3878,2823,-0.0380,-0.0432,0.3
+"standard (paper)",perovskite,pure,pass share (all) / top-10 mean all / pass only,0.3878,2823,-0.0087,-0.0100,0.6
+"standard (paper)",thermoelectric,300K,pass share (all) / top-10 mean all / pass only,0.2597,8178,0.3732,0.3650,0.2
+"standard (paper)",thermoelectric,430K,pass share (all) / top-10 mean all / pass only,0.2704,5431,0.5069,0.4841,0.1
+"standard (paper)",thermoelectric,560K,pass share (all) / top-10 mean all / pass only,0.2732,4919,0.7212,0.7164,0.5
+"standard (paper)",thermoelectric,690K,pass share (all) / top-10 mean all / pass only,0.2613,6019,0.8491,0.8454,0.4
+"standard (paper)",thermoelectric,820K,pass share (all) / top-10 mean all / pass only,0.2800,4356,1.0506,1.0431,0.4
+"standard (paper)",thermoelectric,950K,pass share (all) / top-10 mean all / pass only,0.2822,3986,1.1416,1.1003,0.1
+"strict: margin < 10 meV, EU and K both high",cathode,Al,pass share (all) / top-10 mean all / pass only,0.3076,5117,903.8588,893.3828,0.8
+"strict: margin < 10 meV, EU and K both high",cathode,Ca,pass share (all) / top-10 mean all / pass only,0.8872,878,1395.3790,1395.3790,1.0
+"strict: margin < 10 meV, EU and K both high",cathode,Cs,pass share (all) / top-10 mean all / pass only,0.9236,3288,510.4122,510.4122,1.0
+"strict: margin < 10 meV, EU and K both high",cathode,K,pass share (all) / top-10 mean all / pass only,0.8173,887,848.0627,848.0627,1.0
+"strict: margin < 10 meV, EU and K both high",cathode,Li,pass share (all) / top-10 mean all / pass only,0.9253,308,1180.4112,1180.4112,1.0
+"strict: margin < 10 meV, EU and K both high",cathode,Mg,pass share (all) / top-10 mean all / pass only,0.5374,735,529.0240,529.0240,1.0
+"strict: margin < 10 meV, EU and K both high",cathode,Na,pass share (all) / top-10 mean all / pass only,0.8365,514,680.7285,680.7285,1.0
+"strict: margin < 10 meV, EU and K both high",cathode,Rb,pass share (all) / top-10 mean all / pass only,0.9237,2480,512.2553,512.2553,1.0
+"strict: margin < 10 meV, EU and K both high",cathode,Y,pass share (all) / top-10 mean all / pass only,0.6042,1774,1463.8062,1320.1613,0.4
+"strict: margin < 10 meV, EU and K both high",perovskite,mixed,pass share (all) / top-10 mean all / pass only,0.8650,2823,-0.0380,-0.0380,0.9
+"strict: margin < 10 meV, EU and K both high",perovskite,pure,pass share (all) / top-10 mean all / pass only,0.8650,2823,-0.0087,-0.0087,1.0
+"strict: margin < 10 meV, EU and K both high",thermoelectric,300K,pass share (all) / top-10 mean all / pass only,0.4899,8178,0.3732,0.3721,0.8
+"strict: margin < 10 meV, EU and K both high",thermoelectric,430K,pass share (all) / top-10 mean all / pass only,0.5039,5431,0.5069,0.5036,0.6
+"strict: margin < 10 meV, EU and K both high",thermoelectric,560K,pass share (all) / top-10 mean all / pass only,0.5019,4919,0.7212,0.7212,1.0
+"strict: margin < 10 meV, EU and K both high",thermoelectric,690K,pass share (all) / top-10 mean all / pass only,0.4944,6019,0.8491,0.8487,0.7
+"strict: margin < 10 meV, EU and K both high",thermoelectric,820K,pass share (all) / top-10 mean all / pass only,0.5052,4356,1.0506,1.0497,0.8
+"strict: margin < 10 meV, EU and K both high",thermoelectric,950K,pass share (all) / top-10 mean all / pass only,0.5010,3986,1.1416,1.1352,0.7
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",cathode,Al,pass share (all) / top-10 mean all / pass only,0.8557,5117,903.8588,893.3828,0.8
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",cathode,Ca,pass share (all) / top-10 mean all / pass only,0.8428,878,1395.3790,1386.0975,0.9
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",cathode,Cs,pass share (all) / top-10 mean all / pass only,0.9057,3288,510.4122,509.7975,0.9
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",cathode,K,pass share (all) / top-10 mean all / pass only,0.9334,887,848.0627,848.0627,1.0
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",cathode,Li,pass share (all) / top-10 mean all / pass only,0.9415,308,1180.4112,1180.4112,1.0
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",cathode,Mg,pass share (all) / top-10 mean all / pass only,0.7306,735,529.0240,522.0323,0.9
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",cathode,Na,pass share (all) / top-10 mean all / pass only,0.9727,514,680.7285,680.7285,1.0
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",cathode,Rb,pass share (all) / top-10 mean all / pass only,0.9245,2480,512.2553,507.2838,0.9
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",cathode,Y,pass share (all) / top-10 mean all / pass only,0.7886,1774,1463.8062,1276.3640,0.3
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",perovskite,mixed,pass share (all) / top-10 mean all / pass only,0.8111,2823,-0.0380,-0.0380,0.9
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",perovskite,pure,pass share (all) / top-10 mean all / pass only,0.8129,2823,-0.0087,-0.0090,0.9
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",thermoelectric,300K,pass share (all) / top-10 mean all / pass only,0.7586,8178,0.3732,0.3719,0.8
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",thermoelectric,430K,pass share (all) / top-10 mean all / pass only,0.7790,5431,0.5069,0.5045,0.6
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",thermoelectric,560K,pass share (all) / top-10 mean all / pass only,0.7820,4919,0.7212,0.7212,1.0
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",thermoelectric,690K,pass share (all) / top-10 mean all / pass only,0.7737,6019,0.8491,0.8487,0.9
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",thermoelectric,820K,pass share (all) / top-10 mean all / pass only,0.7835,4356,1.0506,1.0494,0.8
+"calibrated: margin < 10 meV, HHI above known 90th pct (5272)",thermoelectric,950K,pass share (all) / top-10 mean all / pass only,0.7857,3986,1.1416,1.1342,0.7
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",cathode,Al,pass share (all) / top-10 mean all / pass only,0.6599,5117,903.8588,886.8181,0.7
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",cathode,Ca,pass share (all) / top-10 mean all / pass only,0.4874,878,1395.3790,1331.4291,0.6
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",cathode,Cs,pass share (all) / top-10 mean all / pass only,0.7886,3288,510.4122,505.0602,0.6
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",cathode,K,pass share (all) / top-10 mean all / pass only,0.8229,887,848.0627,848.0627,1.0
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",cathode,Li,pass share (all) / top-10 mean all / pass only,0.8668,308,1180.4112,1180.4112,1.0
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",cathode,Mg,pass share (all) / top-10 mean all / pass only,0.4476,735,529.0240,473.1068,0.6
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",cathode,Na,pass share (all) / top-10 mean all / pass only,0.8540,514,680.7285,678.9465,0.9
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",cathode,Rb,pass share (all) / top-10 mean all / pass only,0.8197,2480,512.2553,506.7117,0.8
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",cathode,Y,pass share (all) / top-10 mean all / pass only,0.4802,1774,1463.8062,1169.6181,0.2
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",perovskite,mixed,pass share (all) / top-10 mean all / pass only,0.6323,2823,-0.0380,-0.0396,0.6
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",perovskite,pure,pass share (all) / top-10 mean all / pass only,0.6330,2823,-0.0087,-0.0092,0.7
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",thermoelectric,300K,pass share (all) / top-10 mean all / pass only,0.6376,8178,0.3732,0.3719,0.8
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",thermoelectric,430K,pass share (all) / top-10 mean all / pass only,0.6672,5431,0.5069,0.5037,0.5
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",thermoelectric,560K,pass share (all) / top-10 mean all / pass only,0.6702,4919,0.7212,0.7212,1.0
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",thermoelectric,690K,pass share (all) / top-10 mean all / pass only,0.6587,6019,0.8491,0.8484,0.8
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",thermoelectric,820K,pass share (all) / top-10 mean all / pass only,0.6776,4356,1.0506,1.0492,0.8
+"calibrated: margin < 10 meV, HHI above known 75th pct (4484)",thermoelectric,950K,pass share (all) / top-10 mean all / pass only,0.6796,3986,1.1416,1.1342,0.7
