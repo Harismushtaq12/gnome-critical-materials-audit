@@ -7,8 +7,9 @@ _cells = json.loads(urllib.request.urlopen(_URL).read())["cells"]
 _src = ["".join(c["source"]) for c in _cells]
 _a0 = [i for i, s in enumerate(_src) if s.startswith("# Level 6")][0]
 _a = [i for i, s in enumerate(_src) if s.startswith(globals().get("LEVEL6_FROM", "# Level 6"))][0]
-_b = [i for i, s in enumerate(_src) if s.startswith("## 23. Headline")][0]
-for _s in _src[_a0:_b]:                       # always write the latest module files first
+_b = [i for i, s in enumerate(_src) if s.startswith(globals().get("LEVEL6_TO", "## 23. Headline"))][0]
+_b0 = [i for i, s in enumerate(_src) if s.startswith("## 23. Headline")][0]
+for _s in _src[_a0:_b0]:                       # always write the latest module files first
     if _s.startswith("%%writefile crm_rev"):
         _fn, _body = _s.split("\n", 1)
         open(_fn.split()[1], "w").write(_body)
