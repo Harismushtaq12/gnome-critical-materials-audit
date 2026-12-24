@@ -543,7 +543,8 @@ def system_and_pgm_weighting(mk, ref="MP_known", target="GNoME", min_ref=100, st
 # N12  compounds with two or more different rare earths
 # --------------------------------------------------------------------------------------
 def multi_re(mf, ref="MP_known", target="GNoME", min_ref=100, strata="s_n5_class"):
-    d = mf[mf.group.isin([target, ref, "MP_theoretical", "EXT_CODED", "EXT_MP"])].copy()
+    d = mf.copy()
+    d.loc[d.group.str.startswith("EXT_"), "group"] = "other databases (all)"
     d["n_re"] = d["elements"].map(lambda s: sum(e in REE for e in s.split(",")))
     rows = []
     for g, x in d[d.has_ree].groupby("group"):
@@ -598,7 +599,8 @@ def twins(mk, margin_col="e_decomp_mp"):
 # N15  the same element ratios for the other computed databases
 # --------------------------------------------------------------------------------------
 def ratios_for_group(mf, group, n_boot=200, seed=0):
-    m = mf[mf.group.isin([group, "MP_known"])].copy()
-    m["group"] = m["group"].replace({group: "GNoME"})
+    """group: a group name, or 'EXT' for all other computed databases together."""
+    m = mf[mf.group.str.startswith("EXT_") | (mf.group == "MP_known")].copy() if group == "EXT" else mf[mf.group.isin([group, "MP_known"])].copy()
+    m.loc[m.group != "MP_known", "group"] = "GNoME"
     r = rv.element_ratios_type_matched(m, n_boot=n_boot, seed=seed)
-    return r.assign(target_group=group)
+    return r.assign(target_group="other databases (all)" if group == "EXT" else group)
