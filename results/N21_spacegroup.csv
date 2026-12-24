@@ -1,0 +1,9 @@
+strata,min_ref,n_types,coverage,metric,target,ref_matched,diff,ci_low,ci_high,n_target,n_ref
+type x space group,100,100,0.0978,has_ree,0.5559,0.3502,0.2057,0.1968,0.2146,54197,33723
+type x space group,100,100,0.0978,has_f_in_core,0.4145,0.2091,0.2053,0.1973,0.2134,54197,33723
+type x space group,100,100,0.0978,has_pgm,0.2984,0.1247,0.1736,0.1667,0.1806,54197,33723
+type x space group,100,100,0.0978,crm_eu_atom,0.4072,0.3519,0.0552,0.0505,0.0599,54197,33723
+type x space group,30,272,0.1933,has_ree,0.5940,0.2816,0.3124,0.2985,0.3262,107112,42197
+type x space group,30,272,0.1933,has_f_in_core,0.4721,0.1659,0.3062,0.2950,0.3174,107112,42197
+type x space group,30,272,0.1933,has_pgm,0.2735,0.1002,0.1732,0.1646,0.1817,107112,42197
+type x space group,30,272,0.1933,crm_eu_atom,0.3734,0.2956,0.0777,0.0711,0.0843,107112,42197

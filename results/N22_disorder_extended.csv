@@ -1,0 +1,19 @@
+check,metric,target,ref_matched,diff,ci_low,ci_high,n_target,n_ref
+"merged sites, matched on s_n5_class",has_ree,0.3414,0.2429,0.0985,0.0653,0.1318,171438,33319
+"merged sites, matched on s_n5_class",has_f_in_core,0.2347,0.1394,0.0952,0.0674,0.1231,171438,33319
+"merged sites, matched on s_n5_class",has_pgm,0.3880,0.1849,0.2030,0.1721,0.2339,171438,33319
+"merged sites, matched on s_n5_class",crm_eu_atom,0.4920,0.4389,0.0531,0.0331,0.0731,171438,33319
+"merged sites, matched on s_fine",has_ree,0.2469,0.1851,0.0617,0.0537,0.0697,79418,32696
+"merged sites, matched on s_fine",has_f_in_core,0.1651,0.1083,0.0567,0.0503,0.0631,79418,32696
+"merged sites, matched on s_fine",has_pgm,0.2577,0.1216,0.1360,0.1295,0.1425,79418,32696
+"merged sites, matched on s_fine",crm_eu_atom,0.3380,0.3073,0.0307,0.0263,0.0351,79418,32696
+"merged sites, matched on s_z",has_ree,0.2432,0.1588,0.0843,0.0757,0.0930,72322,28596
+"merged sites, matched on s_z",has_f_in_core,0.1612,0.0965,0.0647,0.0575,0.0718,72322,28596
+"merged sites, matched on s_z",has_pgm,0.2427,0.1140,0.1286,0.1209,0.1364,72322,28596
+"merged sites, matched on s_z",crm_eu_atom,0.3249,0.2866,0.0382,0.0333,0.0432,72322,28596
+"merged sites, each merged system once",has_ree,0.2071,0.2131,-0.0060,-0.0389,0.0337,,
+"merged sites, each merged system once",has_f_in_core,0.1309,0.1135,0.0173,-0.0108,0.0426,,
+"merged sites, each merged system once",has_pgm,0.3626,0.2024,0.1601,0.1224,0.1956,,
+"merged sites, each merged system once",crm_eu_atom,0.4717,0.4405,0.0311,0.0082,0.0520,,
+"mass share, common support",crm_eu_mass,0.6761,0.6058,0.0702,0.0508,0.0896,402152,48828
+"mass share, common support",crm_us_mass,0.7112,0.6013,0.1099,0.0900,0.1298,402152,48828

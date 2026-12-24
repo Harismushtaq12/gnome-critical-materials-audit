@@ -1,0 +1,11 @@
+set,group,skeletons,mean_systems,mean_compounds,median_compounds,share_target_skeletons_in_known,share_target_compounds_in_known_skeletons
+rare-earth skeletons,GNoME,22167,7.3071,19.1964,3.0,,
+rare-earth skeletons,MP_known,1508,5.1498,9.9071,3.0,,
+rare-earth skeletons,overlap,1035,,,,0.0466,0.0508
+rare-earth skeletons (shared only),GNoME,1035,9.5690,20.8975,,,
+rare-earth skeletons (shared only),MP_known,1035,6.2,12.7690,,,
+skeletons without a rare earth,GNoME,59626,1.2051,2.1555,1.0,,
+skeletons without a rare earth,MP_known,15161,1.0645,2.2620,1.0,,
+skeletons without a rare earth,overlap,4615,,,,0.0773,0.0826
+skeletons without a rare earth (shared only),GNoME,4615,1.2413,2.3031,,,
+skeletons without a rare earth (shared only),MP_known,4615,1.1716,2.7633,,,

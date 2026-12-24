@@ -1,0 +1,9 @@
+supply_data,metric,target,ref_matched,diff,ci_low,ci_high,n_target,n_ref
+mining (paper),hhi_new,4173.9208,3722.8413,451.0794,365.6288,536.5300,401859,48598
+mining (paper),china_frac,0.4028,0.3420,0.0608,0.0511,0.0704,401859,48598
+mining (paper),conc_frac,0.6586,0.5265,0.1321,0.1074,0.1567,401859,48598
+mining (paper),HHI 90th percentile of known,5274.1037,0.1239,,,,,
+refining for rare earths,hhi_new,5166.6001,4082.1400,1084.4600,982.3673,1186.5528,401859,48598
+refining for rare earths,china_frac,0.4693,0.3661,0.1031,0.0922,0.1141,401859,48598
+refining for rare earths,conc_frac,0.6586,0.5265,0.1321,0.1074,0.1567,401859,48598
+refining for rare earths,HHI 90th percentile of known,6256.9223,0.3179,,,,,

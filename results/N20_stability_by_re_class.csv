@@ -1,0 +1,22 @@
+view,re_class,n,median_margin_meV,share_near,or_near_vs_no_re,ci_low,ci_high
+by class,"4f kept only (La, Ce, Eu, Gd)",25458,32.2,0.4001,0.8158,0.7935,0.8386
+by class,Y/Sc only,31008,25.4,0.4924,1.2153,1.1845,1.2468
+by class,frozen-4f only,259144,19.5,0.5972,1.6357,1.6126,1.6592
+by class,mixed classes,109917,16.8,0.6658,2.3470,2.3046,2.3902
+by class,no rare earth,128527,28.9,0.4478,,,
+single rare earth,Ce,6570,34.15,0.3869,,,
+single rare earth,Dy,14323,25.4,0.4923,,,
+single rare earth,Er,14989,24.1,0.5157,,,
+single rare earth,Eu,4192,48.5,0.2001,,,
+single rare earth,Gd,2148,48.9,0.2583,,,
+single rare earth,Ho,15502,23.4,0.5281,,,
+single rare earth,La,11564,24.6,0.5070,,,
+single rare earth,Lu,10704,29.9,0.4194,,,
+single rare earth,Nd,14347,25.4,0.4906,,,
+single rare earth,Pm,776,126.7,0.1056,,,
+single rare earth,Pr,11912,25.3,0.4935,,,
+single rare earth,Sc,15228,28.0,0.4527,,,
+single rare earth,Sm,5705,28.1,0.4468,,,
+single rare earth,Tb,16133,23.6,0.5248,,,
+single rare earth,Tm,12453,27.2,0.4602,,,
+single rare earth,Y,14685,23.1,0.5332,,,

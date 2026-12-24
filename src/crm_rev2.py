@@ -919,3 +919,46 @@ def refining_sensitivity(master, summ, china_refined=0.91, ref="MP_known", targe
         rows.append(dict(supply_data=lab, metric="HHI 90th percentile of known", target=float(R.hhi_new.quantile(0.9)),
                          ref_matched=float((T.hhi_new > R.hhi_new.quantile(0.9)).mean())))
     return pd.DataFrame(rows)
+
+
+def download_mp_symmetry(lake="/root/mp_lake",
+                         key="collections/summary/version=2026-09-28/part-00000-2cc5f2cc-2a79-4051-b013-2f9dec6a302e-c000.zstd.parquet"):
+    """Fetch the Materials Project summary file (with space groups) from the public AWS open-data bucket; no API key needed."""
+    import os, boto3, botocore
+    os.makedirs(f"{lake}/summary", exist_ok=True)
+    out = f"{lake}/summary/summary.parquet"
+    if not os.path.exists(out):
+        s3 = boto3.client("s3", config=botocore.config.Config(signature_version=botocore.UNSIGNED))
+        s3.download_file("materialsproject-build", key, out)
+    return out
+
+
+SHANNON_CN6_3PLUS = {"Sc": 0.745, "Y": 0.900, "La": 1.032, "Ce": 1.01, "Pr": 0.99, "Nd": 0.983, "Sm": 0.958, "Eu": 0.947,
+                     "Gd": 0.938, "Tb": 0.923, "Dy": 0.912, "Ho": 0.901, "Er": 0.89, "Tm": 0.88, "Lu": 0.861}
+
+
+def radius_regression_robustness(n7, fine=None):
+    """N24: the 4f coefficient under other ratios, weights, radii and with each element left out."""
+    import statsmodels.api as sm
+    base = n7[n7.element.isin(SHANNON_CN8_3PLUS)].rename(columns={"ratio_type_matched": "ratio", "ratio_ci_low": "lo", "ratio_ci_high": "hi"})[["element", "ratio", "lo", "hi"]]
+    rows = []
+    def fit(d, radii, lab, wls=False):
+        d = d.copy(); d["y"] = np.log2(d.ratio); d["rad"] = d.element.map(radii); d["val4f"] = d.element.isin(VAL4F).astype(float)
+        X = sm.add_constant(d[["rad", "val4f"]])
+        m = sm.WLS(d.y, X, weights=1 / ((np.log2(d.hi) - np.log2(d.lo)) / 3.92) ** 2).fit() if wls else sm.OLS(d.y, X).fit()
+        ci = m.conf_int().loc["val4f"]
+        rows.append(dict(variant=lab, n=len(d), coef_4f_kept=m.params["val4f"], ci_low=ci[0], ci_high=ci[1], p=m.pvalues["val4f"],
+                         coef_radius=m.params["rad"], r2=m.rsquared))
+    nosc = lambda d: d[d.element != "Sc"]
+    fit(nosc(base), SHANNON_CN8_3PLUS, "main ratios, CN8 radii, without Sc (paper)")
+    fit(base, SHANNON_CN8_3PLUS, "main ratios, CN8 radii, with Sc")
+    fit(nosc(base), SHANNON_CN8_3PLUS, "weighted by bootstrap CI (WLS), without Sc", True)
+    fit(nosc(base[~base.element.isin(["Eu", "Ce"])]), SHANNON_CN8_3PLUS, "without Eu and Ce (often not 3+), without Sc")
+    fit(nosc(base), SHANNON_CN6_3PLUS, "CN6 radii, without Sc")
+    if fine is not None:
+        f = fine[fine.element.isin(SHANNON_CN8_3PLUS)].rename(columns={"ratio_ci_low": "lo", "ratio_ci_high": "hi"})[["element", "ratio", "lo", "hi"]]
+        fit(nosc(f), SHANNON_CN8_3PLUS, "finer-type ratios, CN8 radii, without Sc")
+        fit(nosc(f), SHANNON_CN8_3PLUS, "finer-type ratios, WLS, without Sc", True)
+    for e in sorted(set(nosc(base).element)):
+        fit(nosc(base[base.element != e]), SHANNON_CN8_3PLUS, f"leave out {e}")
+    return pd.DataFrame(rows)
