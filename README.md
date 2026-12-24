@@ -43,7 +43,7 @@ often missing.
 
 ### Checks added for the RSC Advances review (December 2026)
 
-Level 6 of the notebook (files `N1` to `N18` in `results/`) adds chemistry and counting checks:
+Level 6 of the notebook (files `N1` to `N24` in `results/`) adds chemistry and counting checks:
 
 - The rare-earth gap remains with finer compound types (+0.220; anion families and metal-only sub-types),
   against known materials that lie on the MP hull (+0.261) and with each real chemical system counted once (+0.191).
@@ -62,6 +62,16 @@ Level 6 of the notebook (files `N1` to `N18` in `results/`) adds chemistry and c
 - Supply concentration as a ranking weight (N17): with z(P) − 0.5·z(HHI), the mean HHI of the ten best thermoelectrics
   falls from 3,000–4,800 to 1,800–2,100 at a 1–7% loss in predicted zT.
 - A structure proxy (compound type × crystal system × formula units per cell, N18) keeps the rare-earth gap at +0.273.
+- Matching by compound type and space group (space groups from the GNoME summary file and the public MP data release,
+  N21) keeps the rare-earth gap at +0.206 (100 strata) and +0.312 (272 strata).
+- Only 4.7% of GNoME rare-earth element skeletons occur among known materials; each holds about twice as many chemical
+  systems and compounds, while skeletons without a rare earth are filled about equally (N19).
+- Merged rare-earth sites: +0.099 (compound types), +0.062 (finer types); with merged compositions also counted once per
+  chemical system the gap disappears (N22).
+- Thin MP-hull margins are strongest where frozen-4f lanthanides are present (OR 1.64) and in compounds that mix rare
+  earths (2.35); Y/Sc alone 1.22, La/Ce/Eu/Gd alone 0.82 (N20).
+- With refining data for the rare earths, the HHI gap grows from +451 to +1,084 (N23). The ionic-size result holds in
+  all robustness variants (N24).
 
 The limits of the study are listed in the paper and in [`docs/LIMITS.md`](docs/LIMITS.md).
 
