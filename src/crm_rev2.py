@@ -133,12 +133,13 @@ def _weighted_gap_boot(d, metric, strata, wcol, clcol, target, ref, n_boot, seed
         pack[g] = (s, cl, x[wcol].values.astype(float), x[metric].values.astype(float), cl.max() + 1)
 
     def stat(bT, bR):
-        sT, cT, wT, vT, _ = pack[target]; sR, cR, wR, vR, _ = pack[ref]
-        ww_T = wT * bT[cT]; ww_R = wR * bR[cR]
+        sT, clT, wT, vT, _ = pack[target]; sR, clR, wR, vR, _ = pack[ref]
+        ww_T = wT * bT[clT]; ww_R = wR * bR[clR]
         nT = np.bincount(sT, ww_T, K); mT = np.bincount(sT, ww_T * vT, K)
         nR = np.bincount(sR, ww_R, K); mR = np.bincount(sR, ww_R * vR, K)
-        ok = (nT > 0) & (nR > 0)
-        pi = nT[ok] / nT[ok].sum()
+        cT = np.bincount(sT, bT[clT], K)                  # type mix from plain counts (not family weights)
+        ok = (nT > 0) & (nR > 0) & (cT > 0)
+        pi = cT[ok] / cT[ok].sum()
         return float((pi * mT[ok] / nT[ok]).sum() - (pi * mR[ok] / nR[ok]).sum()), \
             float((pi * mT[ok] / nT[ok]).sum()), float((pi * mR[ok] / nR[ok]).sum())
     pt = stat(np.ones(pack[target][4]), np.ones(pack[ref][4]))
@@ -294,7 +295,7 @@ def r2scan_vs_mp(r2j, margin_col="e_decomp_mp", flags=("has_f_in_core", "has_ree
     d = r2j.dropna(subset=[margin_col, "e_r2"]).copy()
     d["mp_margin_meV"] = -1000 * d[margin_col].astype(float)
     d["r2_meV"] = 1000 * d["e_r2"].astype(float)
-    d["mp_bin"] = pd.cut(d["mp_margin_meV"], [-np.inf, 10, 25, 50, np.inf],
+    d["mp_bin"] = pd.cut(d["mp_margin_meV"], [-np.inf, 10, 25, 50, np.inf], right=False,
                          labels=["<10", "10-25", "25-50", ">=50"]).astype(str)
     rows = []
     for f in flags:
@@ -369,3 +370,138 @@ def lane_table(G, egj=None, app_perf=None, perf_fn=None, conf_col=None, margin_c
                              share=np.nan, n=len(d), perf_all=allp, perf_pass=passp,
                              n_pass=int((d.lane == "pass").sum())))
     return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N7  lanthanide controls: Y and Sc (no 4f), La/Ce/Eu/Gd (4f in valence), frozen-4f lanthanides
+# --------------------------------------------------------------------------------------
+NO_4F = ["Sc", "Y"]
+F4_VALENCE = ["La", "Ce", "Eu", "Gd"]
+
+
+def re_class(e):
+    return "frozen-4f" if e in F4 else ("4f in valence" if e in F4_VALENCE else ("no 4f (Sc, Y)" if e in NO_4F else "other"))
+
+
+def lanthanide_controls(mk, ratios=None, margin_col="e_decomp_mp", ref="MP_known", target="GNoME"):
+    """One row per rare earth: counts, type-matched ratio (if given), share of one-site templates
+    that contain it, and the MP-hull margin of single-rare-earth GNoME compounds."""
+    d = mk[mk.group.isin([target, ref]) & mk.has_ree].copy()
+    n_re = d["elements"].map(lambda s: sum(e in REE for e in s.split(",")))
+    one = d[n_re == 1].copy()
+    one["_re"] = one["elements"].map(lambda s: next(e for e in s.split(",") if e in REE))
+    rows = []
+    tmpl = {g: one[one.group == g].groupby("_ln_key")["_re"].apply(set) for g in (target, ref)}
+    for e in sorted(REE, key=lambda x: ca.LANTHANIDES.index(x) if x in ca.LANTHANIDES else -1):
+        r = dict(element=e, re_class=re_class(e),
+                 n_target=int(d[d.group == target]["elements"].str.split(",").map(lambda x: e in x).sum()),
+                 n_ref=int(d[d.group == ref]["elements"].str.split(",").map(lambda x: e in x).sum()))
+        for g, lab in ((target, "target"), (ref, "ref")):
+            t = tmpl[g]
+            r[f"share_templates_with_{lab}"] = float(t.map(lambda x: e in x).mean()) if len(t) else np.nan
+        g1 = one[(one.group == target) & (one._re == e)]
+        if margin_col in g1.columns and len(g1):
+            m = -1000 * g1[margin_col].astype(float)
+            r["median_mp_margin_meV_target"] = float(m.median())
+            r["share_margin_below_25_target"] = float((m < 25).mean())
+        if ratios is not None and e in set(ratios["element"]):
+            rr = ratios.set_index("element").loc[e]
+            r.update(ratio_type_matched=float(rr["ratio"]), ratio_ci_low=float(rr["ratio_ci_low"]), ratio_ci_high=float(rr["ratio_ci_high"]))
+        rows.append(r)
+    out = pd.DataFrame(rows)
+    # pairs that differ only in the 4f treatment: in templates that hold one of the pair, how often the other
+    pairs = [("Tb", "Gd"), ("Ho", "Y"), ("Dy", "Y"), ("Er", "Y"), ("Nd", "La"), ("Sm", "Gd"), ("Lu", "Y")]
+    prow = []
+    for a, b in pairs:
+        for g, lab in ((target, "GNoME"), (ref, "known")):
+            t = tmpl[g]
+            if not len(t):
+                continue
+            ha, hb = t.map(lambda x: a in x), t.map(lambda x: b in x)
+            prow.append(dict(pair=f"{a} vs {b}", group=lab, templates_with_either=int((ha | hb).sum()),
+                             only_a=int((ha & ~hb).sum()), only_b=int((hb & ~ha).sum()), both=int((ha & hb).sum())))
+    return out, pd.DataFrame(prow)
+
+
+# --------------------------------------------------------------------------------------
+# N8  reference restricted to known materials on or near the MP hull
+# --------------------------------------------------------------------------------------
+def stable_reference(mf, cutoffs_eV=(0.0, 0.025, 0.1), min_ref=100, target="GNoME",
+                     refs=("MP_known", "MP_theoretical"), strata="s_n5_class"):
+    n_all = int((mf.group == target).sum())
+    rows = []
+    for ref in refs:
+        base = mf[mf.group == ref]
+        for c in (None,) + tuple(cutoffs_eV):
+            R = base if c is None else base[base["e_hull_mp"].astype(float) <= c + 1e-9]
+            tmp = pd.concat([mf[mf.group == target], R])
+            ok = rv.support_types(tmp, ref, min_ref, strata)
+            T = mf[(mf.group == target) & mf[strata].isin(ok)]
+            RR = R[R[strata].isin(ok)]
+            for m in METRICS:
+                r = rv.matched_gap(T, RR, m, strata)
+                if r:
+                    rows.append(dict(ref=ref, e_hull_max_eV="all" if c is None else c, n_ref_kept=len(R),
+                                     n_types=len(ok), coverage=len(T) / n_all, **r))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N9  ordered versions of one disordered phase counted once
+# --------------------------------------------------------------------------------------
+def merged_key(comp_str):
+    """All rare-earth sites merged: LaCeNi4 and LaNi2 both become Ln0.333 Ni0.667."""
+    c = ca.parse_composition(comp_str)
+    tot = sum(c.values()); ln = sum(v for e, v in c.items() if e in REE)
+    parts = {e: v for e, v in c.items() if e not in REE}
+    if ln:
+        parts["Ln"] = ln
+    return ";".join(f"{e}:{v / tot:.3f}" for e, v in sorted(parts.items()))
+
+
+def disorder_merge(mf, ref="MP_known", target="GNoME", min_ref=100, strata="s_n5_class"):
+    d = mf[mf.group.isin([target, ref])].copy()
+    comp = pd.Series(d["composition"].unique())
+    d["_mkey"] = d["composition"].map(dict(zip(comp, comp.map(merged_key))))
+    # one entry per merged composition and group; flags = any member has it (a disordered phase
+    # with any rare earth on the site still contains a rare earth)
+    agg = {m: "max" for m in ("has_ree", "has_f_in_core", "has_pgm")}
+    agg.update({"crm_eu_atom": "mean", strata: "first", "elements": "first"})
+    u = d.groupby(["group", "_mkey"]).agg(agg).reset_index()
+    for m in ("has_ree", "has_f_in_core", "has_pgm"):
+        u[m] = u[m].astype(bool)
+    ok = rv.support_types(u, ref, min_ref, strata)
+    rows = []
+    for lab, src in (("every entry (paper)", d), ("one entry per merged composition", u)):
+        T = src[(src.group == target) & src[strata].isin(ok)]; R = src[(src.group == ref) & src[strata].isin(ok)]
+        for m in METRICS:
+            r = rv.matched_gap(T, R, m, strata)
+            if r:
+                rows.append(dict(counting=lab, n_target_total=int((src.group == target).sum()),
+                                 n_ref_total=int((src.group == ref).sum()), **r))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N4b other risk measures for the alternatives test
+# --------------------------------------------------------------------------------------
+def add_alt_risk(egj):
+    """eu_wo_ion: EU atom share among atoms other than the working ion (cathodes);
+    ree_pgm_atom: share of atoms that are rare earths or Pt-group metals."""
+    e = egj.copy()
+    from pymatgen.core import Composition
+    PG = set(rv.PGM); EU = set(ca.CRM_EU2023)
+    def f(row):
+        try:
+            c = {str(k): float(v) for k, v in Composition(str(row["formula"])).get_el_amt_dict().items()}
+        except Exception:
+            c = {}
+        tot = sum(c.values()) or np.nan
+        rp = sum(v for el, v in c.items() if el in REE or el in PG) / tot
+        ion = row["subset"] if row["application"] == "cathode" else None
+        rest = {el: v for el, v in c.items() if el != ion}
+        tr = sum(rest.values()) or np.nan
+        eu = sum(v for el, v in rest.items() if el in EU) / tr
+        return pd.Series({"ree_pgm_atom": rp, "eu_wo_ion": eu})
+    e[["ree_pgm_atom", "eu_wo_ion"]] = e.apply(f, axis=1)
+    return e
