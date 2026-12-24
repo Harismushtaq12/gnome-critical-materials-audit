@@ -1,0 +1,43 @@
+type,metric,sub_type,n_target,n_ref,share_of_target,share_of_ref,mean_target,mean_ref,type_gap,reference
+4_intermetallic,has_ree,boride,13779,33,0.059,0.12,0.771,0.394,0.244,MP known
+4_intermetallic,has_ree,carbide,5499,10,0.024,0.036,0.765,0.7,0.244,MP known
+4_intermetallic,has_ree,germanide,5358,22,0.023,0.08,0.693,0.773,0.244,MP known
+4_intermetallic,has_ree,metals only,135229,14,0.581,0.051,0.859,0.286,0.244,MP known
+4_intermetallic,has_ree,mixed metalloid,8539,100,0.037,0.362,0.567,0.7,0.244,MP known
+4_intermetallic,has_ree,pnictide,32295,79,0.139,0.286,0.694,0.38,0.244,MP known
+4_intermetallic,has_ree,silicide,32125,18,0.138,0.065,0.77,0.722,0.244,MP known
+4_intermetallic,has_pgm,boride,13779,33,0.059,0.12,0.463,0.818,0.285,MP known
+4_intermetallic,has_pgm,carbide,5499,10,0.024,0.036,0.205,0.0,0.285,MP known
+4_intermetallic,has_pgm,germanide,5358,22,0.023,0.08,0.462,0.182,0.285,MP known
+4_intermetallic,has_pgm,metals only,135229,14,0.581,0.051,0.626,0.214,0.285,MP known
+4_intermetallic,has_pgm,mixed metalloid,8539,100,0.037,0.362,0.203,0.27,0.285,MP known
+4_intermetallic,has_pgm,pnictide,32295,79,0.139,0.286,0.351,0.025,0.285,MP known
+4_intermetallic,has_pgm,silicide,32125,18,0.138,0.065,0.449,0.167,0.285,MP known
+4_intermetallic,has_ree,boride,13779,90,0.059,0.109,0.771,0.778,0.201,MP theoretical
+4_intermetallic,has_ree,carbide,5499,72,0.024,0.087,0.765,0.5,0.201,MP theoretical
+4_intermetallic,has_ree,germanide,5358,98,0.023,0.118,0.693,0.786,0.201,MP theoretical
+4_intermetallic,has_ree,metals only,135229,165,0.581,0.199,0.859,0.57,0.201,MP theoretical
+4_intermetallic,has_ree,mixed metalloid,8539,149,0.037,0.18,0.567,0.631,0.201,MP theoretical
+4_intermetallic,has_ree,pnictide,32295,134,0.139,0.162,0.694,0.328,0.201,MP theoretical
+4_intermetallic,has_ree,silicide,32125,120,0.138,0.145,0.77,0.683,0.201,MP theoretical
+4_intermetallic,has_pgm,boride,13779,90,0.059,0.109,0.463,0.6,0.272,MP theoretical
+4_intermetallic,has_pgm,carbide,5499,72,0.024,0.087,0.205,0.014,0.272,MP theoretical
+4_intermetallic,has_pgm,germanide,5358,98,0.023,0.118,0.462,0.173,0.272,MP theoretical
+4_intermetallic,has_pgm,metals only,135229,165,0.581,0.199,0.626,0.212,0.272,MP theoretical
+4_intermetallic,has_pgm,mixed metalloid,8539,149,0.037,0.18,0.203,0.221,0.272,MP theoretical
+4_intermetallic,has_pgm,pnictide,32295,134,0.139,0.162,0.351,0.201,0.272,MP theoretical
+4_intermetallic,has_pgm,silicide,32125,120,0.138,0.145,0.449,0.35,0.272,MP theoretical
+4_intermetallic,has_ree,boride,13779,216,0.059,0.048,0.771,0.782,0.088,other databases
+4_intermetallic,has_ree,carbide,5499,79,0.024,0.018,0.765,0.418,0.088,other databases
+4_intermetallic,has_ree,germanide,5358,209,0.023,0.047,0.693,0.809,0.088,other databases
+4_intermetallic,has_ree,metals only,135229,1997,0.581,0.448,0.859,0.799,0.088,other databases
+4_intermetallic,has_ree,mixed metalloid,8539,479,0.037,0.107,0.567,0.708,0.088,other databases
+4_intermetallic,has_ree,pnictide,32295,895,0.139,0.201,0.694,0.434,0.088,other databases
+4_intermetallic,has_ree,silicide,32125,583,0.138,0.131,0.77,0.839,0.088,other databases
+4_intermetallic,has_pgm,boride,13779,216,0.059,0.048,0.463,0.787,0.024,other databases
+4_intermetallic,has_pgm,carbide,5499,79,0.024,0.018,0.205,0.038,0.024,other databases
+4_intermetallic,has_pgm,germanide,5358,209,0.023,0.047,0.462,0.526,0.024,other databases
+4_intermetallic,has_pgm,metals only,135229,1997,0.581,0.448,0.626,0.599,0.024,other databases
+4_intermetallic,has_pgm,mixed metalloid,8539,479,0.037,0.107,0.203,0.309,0.024,other databases
+4_intermetallic,has_pgm,pnictide,32295,895,0.139,0.201,0.351,0.366,0.024,other databases
+4_intermetallic,has_pgm,silicide,32125,583,0.138,0.131,0.449,0.475,0.024,other databases

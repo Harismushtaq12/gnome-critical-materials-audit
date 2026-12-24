@@ -43,7 +43,7 @@ often missing.
 
 ### Checks added for the RSC Advances review (December 2026)
 
-Level 6 of the notebook (files `N1` to `N24` in `results/`) adds chemistry and counting checks:
+Level 6 of the notebook (files `N1` to `N30` in `results/`) adds chemistry and counting checks:
 
 - The rare-earth gap remains with finer compound types (+0.220; anion families and metal-only sub-types),
   against known materials that lie on the MP hull (+0.261) and with each real chemical system counted once (+0.191).
@@ -72,6 +72,10 @@ Level 6 of the notebook (files `N1` to `N24` in `results/`) adds chemistry and c
   earths (2.35); Y/Sc alone 1.22, La/Ce/Eu/Gd alone 0.82 (N20).
 - With refining data for the rare earths, the HHI gap grows from +451 to +1,084 (N23). The ionic-size result holds in
   all robustness variants (N24).
+- GNoME holds 28× as many rare-earth compounds as known materials but only 3.7× as many without a rare earth; the median
+  rare-earth skeleton holds 3 compounds in both groups, and subsampled to the known size GNoME holds 3.1 (N26).
+- Merging 3d transition-metal sites leaves the rare-earth gap unchanged (+0.270), so the merge effect is specific to
+  rare earths (N30). Single-rare-earth near-hull odds: Y 1.42, Ho 1.40, Tb 1.38, La 1.26, Gd 0.44, Eu 0.31 (N28).
 
 The limits of the study are listed in the paper and in [`docs/LIMITS.md`](docs/LIMITS.md).
 

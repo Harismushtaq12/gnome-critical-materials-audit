@@ -1,0 +1,10 @@
+group,skeletons,n_skeletons,n_compounds,mean_compounds,median_compounds,p90_compounds,trimmed_mean_5pct,mean_systems,share_skeletons_ge10
+GNoME,rare earth,22167,425527,19.196,3.0,29.0,7.165,7.307,0.2437
+GNoME,no rare earth,59626,128527,2.156,1.0,4.0,1.684,1.205,0.0222
+MP_known,rare earth,1508,14940,9.907,3.0,23.0,6.007,5.150,0.2188
+MP_known,no rare earth,15161,34295,2.262,1.0,5.0,1.813,1.065,0.024
+MP_theoretical,rare earth,3211,25991,8.094,3.0,19.0,5.387,4.357,0.210
+MP_theoretical,no rare earth,20516,79151,3.858,1.0,6.0,2.243,1.070,0.052
+other databases,rare earth,2506,24011,9.581,3.0,21.0,6.223,6.089,0.262
+other databases,no rare earth,17152,30473,1.777,1.0,3.0,1.496,1.126,0.009
+"GNoME, subsampled to known size (20 draws)",rare earth,,14940,3.101,,,,,
