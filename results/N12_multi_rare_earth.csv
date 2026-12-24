@@ -1,0 +1,13 @@
+view,group,n_re_compounds,share_1,share_2,share_3plus,metric,target,ref_matched,diff,ci_low,ci_high,n_target,n_ref
+share of rare-earth compounds,GNoME,425527,0.4023,0.4721,0.1254,,,,,,,,
+share of rare-earth compounds,MP_known,14940,0.9888,0.0110,6.6934e-05,,,,,,,,
+share of rare-earth compounds,MP_theoretical,25991,0.9021,0.0976,0.0002,,,,,,,,
+share of rare-earth compounds,other databases (all),24011,0.9183,0.0804,0.0011,,,,,,,,
+matched share with >=2 rare earths (common support),GNoME,,,,,multi,0.5193,0.0075,0.5117,0.5033,0.5201,289260,14875
+"GNoME 4-element metal-only, share with >=2 rare earths",boride,10624,,0.4211,,,,,,,,,
+"GNoME 4-element metal-only, share with >=2 rare earths",carbide,4204,,0.5118,,,,,,,,,
+"GNoME 4-element metal-only, share with >=2 rare earths",germanide,3711,,0.3344,,,,,,,,,
+"GNoME 4-element metal-only, share with >=2 rare earths",metals only,116108,,0.5920,,,,,,,,,
+"GNoME 4-element metal-only, share with >=2 rare earths",mixed metalloid,4845,,0.4090,,,,,,,,,
+"GNoME 4-element metal-only, share with >=2 rare earths",pnictide,22412,,0.4226,,,,,,,,,
+"GNoME 4-element metal-only, share with >=2 rare earths",silicide,24733,,0.4694,,,,,,,,,

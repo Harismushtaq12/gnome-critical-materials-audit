@@ -1,7 +1,7 @@
 # Limits of the study
 
 What this study can and cannot show, and the checks done on each limit. Checks marked R1–R8 were added in the first revision
-(Level 5 of the notebook, run on 10 October 2026), and checks marked N1–N9 for the RSC Advances review
+(Level 5 of the notebook, run on 10 October 2026), and checks marked N1–N15 for the RSC Advances review
 (Level 6, December 2026), all with the same saved data as the paper run.
 
 1. **No lab work.** The study judges which elements materials contain, not whether they can be made.
@@ -21,8 +21,9 @@ What this study can and cannot show, and the checks done on each limit. Checks m
    narrow. *Check (R2):* with near-copies resampled together, the rare-earth gap is 0.268 (95% CI 0.215 to 0.328;
    0.207 to 0.342 with broader groups). *Checks (N3, N9):* near-copies also change the size of the gap. With each
    rare-earth template counted once the gap is +0.156; with ordered versions of one disordered phase counted once
-   (all rare-earth sites merged) it is +0.099; with each chemical system counted once it disappears (−0.004).
-   The excess comes from many more compounds within each rare-earth system, not from more systems.
+   (all rare-earth sites merged) it is +0.099; with each real chemical system counted once it is +0.191; only with each element skeleton (all rare earths as one
+   element) counted once does it disappear (−0.004). 60% of GNoME rare-earth compounds mix two or more rare earths (N12),
+   so many entries are probably ordered models of disordered phases; the site merge is only a rough correction.
 5. **Other databases are not separated.** DeepMind's external file does not say which entries come from which database.
 6. **r²SCAN subset is not random.** DeepMind re-checked 117,043 GNoME materials. *Check:* this subset has fewer
    rare-earth compounds (66% vs 80%) and smaller compounds (3.8 vs 4.3 elements) than the rest. The r²SCAN result

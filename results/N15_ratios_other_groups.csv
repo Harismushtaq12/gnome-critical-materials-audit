@@ -1,0 +1,46 @@
+element,ratio,ratio_ci_low,ratio_ci_high,target_group
+Pt,1.8153,1.6778,1.9877,other databases (all)
+Hf,1.8046,1.6091,2.0022,other databases (all)
+Os,1.6834,1.5177,1.9037,other databases (all)
+Tm,1.6521,1.4505,1.8741,other databases (all)
+Sc,1.5973,1.4338,1.8019,other databases (all)
+Pd,1.5914,1.4807,1.7081,other databases (all)
+Rh,1.5853,1.4364,1.7505,other databases (all)
+Ir,1.5427,1.3642,1.7593,other databases (all)
+Ho,1.4520,1.3004,1.5843,other databases (all)
+Lu,1.4207,1.2531,1.5896,other databases (all)
+Ru,1.3687,1.2523,1.5195,other databases (all)
+Er,1.3539,1.2294,1.5200,other databases (all)
+Dy,1.3463,1.1884,1.4953,other databases (all)
+Eu,1.3160,1.1587,1.4539,other databases (all)
+Nd,1.3052,1.1955,1.4068,other databases (all)
+Pr,1.2672,1.1635,1.3905,other databases (all)
+Y,1.2667,1.1622,1.3781,other databases (all)
+Tb,1.2633,1.1348,1.3941,other databases (all)
+La,1.1351,1.0393,1.2394,other databases (all)
+Gd,0.9729,0.8749,1.0841,other databases (all)
+Sm,0.9368,0.8568,1.0261,other databases (all)
+Ce,0.8692,0.7943,0.9846,other databases (all)
+Hf,2.0978,1.9230,2.3312,MP_theoretical
+Y,1.5414,1.4574,1.6287,MP_theoretical
+Sc,1.3103,1.2060,1.4187,MP_theoretical
+La,1.2679,1.2050,1.3293,MP_theoretical
+Yb,1.2030,1.0674,1.3653,MP_theoretical
+Eu,1.0654,0.9896,1.1405,MP_theoretical
+Sm,0.9276,0.8559,1.0005,MP_theoretical
+Tm,0.8897,0.8146,0.9897,MP_theoretical
+Ce,0.8406,0.7927,0.8949,MP_theoretical
+Pr,0.8121,0.7555,0.8803,MP_theoretical
+Dy,0.8019,0.7275,0.8652,MP_theoretical
+Ru,0.8018,0.7457,0.8598,MP_theoretical
+Lu,0.8015,0.7247,0.8728,MP_theoretical
+Nd,0.7966,0.7420,0.8638,MP_theoretical
+Rh,0.7936,0.7325,0.8488,MP_theoretical
+Ho,0.7651,0.7066,0.8312,MP_theoretical
+Ir,0.7609,0.7051,0.8335,MP_theoretical
+Os,0.7304,0.6620,0.8161,MP_theoretical
+Tb,0.7301,0.6667,0.7892,MP_theoretical
+Er,0.6768,0.6282,0.7376,MP_theoretical
+Pd,0.6309,0.5907,0.6867,MP_theoretical
+Pt,0.5665,0.5280,0.6136,MP_theoretical
+Gd,0.5463,0.4913,0.6055,MP_theoretical

@@ -604,3 +604,25 @@ def ratios_for_group(mf, group, n_boot=200, seed=0):
     m.loc[m.group != "MP_known", "group"] = "GNoME"
     r = rv.element_ratios_type_matched(m, n_boot=n_boot, seed=seed)
     return r.assign(target_group="other databases (all)" if group == "EXT" else group)
+
+
+# --------------------------------------------------------------------------------------
+# N13  rare-earth ratios against ionic radius and 4f treatment
+# --------------------------------------------------------------------------------------
+SHANNON_CN8_3PLUS = {"Sc": 0.870, "Y": 1.019, "La": 1.160, "Ce": 1.143, "Pr": 1.126, "Nd": 1.109, "Sm": 1.079, "Eu": 1.066,
+                     "Gd": 1.053, "Tb": 1.040, "Dy": 1.027, "Ho": 1.015, "Er": 1.004, "Tm": 0.994, "Lu": 0.977}  # Shannon 1976, Angstrom
+
+
+def radius_regression(n7):
+    import statsmodels.api as sm
+    x = n7[n7.element.isin(SHANNON_CN8_3PLUS)].copy()
+    x["log2r"] = np.log2(x.ratio_type_matched); x["rad"] = x.element.map(SHANNON_CN8_3PLUS)
+    x["val4f"] = (x.re_class == "4f in valence").astype(float); x["no4f"] = x.re_class.str.startswith("no 4f").astype(float)
+    rows = []
+    for lab, d in (("all 15", x), ("without Sc", x[x.element != "Sc"])):
+        for cols in (["rad"], ["rad", "val4f"], ["rad", "val4f", "no4f"]):
+            m = sm.OLS(d.log2r, sm.add_constant(d[cols])).fit(); ci = m.conf_int()
+            for c in cols:
+                rows.append(dict(sample=lab, model="+".join(cols), term=c, coef=m.params[c], se=m.bse[c], p=m.pvalues[c],
+                                 ci_low=ci.loc[c, 0], ci_high=ci.loc[c, 1], r2=m.rsquared, n=len(d)))
+    return pd.DataFrame(rows)

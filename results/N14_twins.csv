@@ -1,0 +1,17 @@
+set,pair,n_twins,median_a,median_b,median_diff_meV,share_a_higher,wilcoxon_p,share_a_higher_by_1meV,share_b_higher_by_1meV,mean_diff_meV
+"MP (known + computed), energy above hull",Gd vs Tb,754,0.0,0.0,0.0,0.2533,0.0084,0.236,0.196,33.7
+"MP (known + computed), energy above hull",Gd vs Dy,800,0.0,0.0,0.0,0.235,0.0899,0.232,0.242,41.2
+"MP (known + computed), energy above hull",Eu vs Sm,724,25.8849,0.8991,0.0,0.4806,6.0016e-13,0.479,0.231,20.1
+"MP (known + computed), energy above hull",La vs Pr,1304,0.0,0.0,0.0,0.2561,0.0729,0.24,0.275,7.2
+"MP (known + computed), energy above hull",Ce vs Pr,1186,5.3395,0.0,0.0,0.3473,0.0124,0.341,0.282,4.1
+"MP (known + computed), energy above hull",Y vs Ho,1157,0.0,0.0,0.0,0.2541,0.0654,0.231,0.207,36.4
+"MP (known + computed), energy above hull",Y vs Dy,1220,0.0,0.0,0.0,0.3114,6.4770e-08,0.265,0.157,30.3
+"MP (known + computed), energy above hull",Gd vs Y,828,0.0,0.0,0.0,0.2173,0.3068,0.21,0.278,17.9
+"GNoME, distance below MP hull",Gd vs Tb,793,48.6,28.3,9.7,0.7957,3.1219e-69,,,
+"GNoME, distance below MP hull",Gd vs Dy,781,50.0,29.2,11.2,0.7964,4.0108e-68,,,
+"GNoME, distance below MP hull",Eu vs Sm,400,55.8,30.65,22.1,0.765,1.7710e-30,,,
+"GNoME, distance below MP hull",La vs Pr,4105,27.1,26.9,-0.2,0.4850,0.0166,,,
+"GNoME, distance below MP hull",Ce vs Pr,1261,35.2,33.5,0.0,0.4996,0.7458,,,
+"GNoME, distance below MP hull",Y vs Ho,6595,23.6,24.8,-0.3,0.4577,2.3928e-13,,,
+"GNoME, distance below MP hull",Y vs Dy,6214,23.3,25.2,-0.7,0.3990,2.1185e-43,,,
+"GNoME, distance below MP hull",Gd vs Y,728,52.95,27.8,12.2,0.8021,1.7709e-72,,,

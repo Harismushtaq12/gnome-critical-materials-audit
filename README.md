@@ -43,18 +43,19 @@ often missing.
 
 ### Checks added for the RSC Advances review (December 2026)
 
-Level 6 of the notebook (files `N1` to `N9` in `results/`) adds chemistry and counting checks:
+Level 6 of the notebook (files `N1` to `N15` in `results/`) adds chemistry and counting checks:
 
-- The rare-earth gap remains with finer compound types (+0.220; anion families and metal-only sub-types) and
-  against known materials that lie on the MP hull (+0.261).
-- It comes from **many more compounds within each rare-earth chemical system**. Counted once per chemical system,
-  GNoME has rare earths in the same share of systems as known materials (23%; gap −0.004). With ordered versions of
-  one disordered phase counted once, the gap is +0.099.
-- The over-used rare earths are those treated as simple trivalent ions in the calculations: Y (no 4f electrons,
-  ratio 4.0) and the frozen-4f lanthanides. La, Ce, Eu and Gd, computed with their 4f electrons, are not over-used.
+- The rare-earth gap remains with finer compound types (+0.220; anion families and metal-only sub-types),
+  against known materials that lie on the MP hull (+0.261) and with each real chemical system counted once (+0.191).
+- It disappears only when all rare earths are treated as one element (each element skeleton counted once: −0.004).
+  GNoME fills the same skeletons with many more rare earths: **60% of its rare-earth compounds contain two or more
+  different rare earths, against 1.1% of known materials** and 8–10% of other computed data.
+- The excess is strongest for the frozen-4f lanthanides and Y; La, Ce, Eu and Gd, computed with their 4f electrons,
+  are not over-used. With ionic radius in a regression, keeping the 4f electrons still lowers the ratio about 2.8-fold.
+  The grouping is much weaker in the other computed databases and absent in computed MP entries.
 - In the largest type (4-element metal-only), the excess sits in compounds of metals only, for which only 14 known
   compounds exist.
-- The platinum-group gap survives the merging of near-copies (+0.20) but is close to zero against other databases.
+- The platinum-group gap stays when Pt-group variants are merged (+0.17) but is close to zero against other databases.
 - Screening lanes (hold / supply flag / pass) cost less than 5% of predicted zT for thermoelectrics but up to 44% of
   predicted energy density for some cathodes.
 
