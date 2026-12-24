@@ -1114,3 +1114,29 @@ def tm_merge_control(mf, ref="MP_known", target="GNoME", min_ref=100, strata="s_
             if r:
                 rows.append(dict(counting=lab, n_target_total=int((src.group == target).sum()), **r))
     return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N31  calibrated lanes and HHI ranking with refining data for the rare earths
+# --------------------------------------------------------------------------------------
+def with_refining_hhi(df, summ, china_refined=0.91):
+    import crm_v3 as v3
+    s2 = summ.copy()
+    ri = s2.element.isin(REE) & s2.hhi_new.notna()
+    s2.loc[ri, "hhi_new"] = (100 * china_refined) ** 2
+    s2.loc[ri, "china_share"] = china_refined
+    s2.loc[ri, "top_share"] = china_refined
+    uc = df[["composition"]].drop_duplicates()
+    m = v3.add_country_metrics(uc, s2).set_index("composition")[["hhi_new", "china_frac", "conc_frac"]]
+    out = df.drop(columns=[c for c in ("hhi_new", "china_frac", "conc_frac") if c in df.columns]).join(m, on="composition")
+    return out
+
+
+def lanes_refining(master, G, eg, summ, app_perf, perf_fn, conf_col, margin_col="e_decomp_mp"):
+    import crm_v3 as v3
+    m2 = with_refining_hhi(master, summ)
+    g2 = with_refining_hhi(G, summ)
+    e2 = v3.eg_join(eg, m2) if eg is not None and len(eg) else None
+    lanes = calibrated_lanes(m2, g2, e2, app_perf, perf_fn, conf_col, margin_col).assign(supply_data="refining for rare earths")
+    rerank = hhi_reranking(e2, app_perf, perf_fn, conf_col).assign(supply_data="refining for rare earths") if e2 is not None else None
+    return lanes, rerank
