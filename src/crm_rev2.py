@@ -739,3 +739,183 @@ def structure_proxy_gaps(mf, ref="MP_known", target="GNoME", cutoffs=(100, 30)):
                 if r:
                     rows.append(dict(strata=lab, min_ref=c, n_types=len(ok), coverage=len(T) / (mf.group == target).sum(), **r))
     return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N19  skeleton overlap with known materials, and the same filling statistics for non-rare-earth skeletons
+# --------------------------------------------------------------------------------------
+def skeleton_overlap(mk, ref="MP_known", target="GNoME"):
+    d = mk[mk.group.isin([target, ref])].copy()
+    els = pd.Series(d["elements"].unique())
+    d["_sys_key"] = d["elements"].map(dict(zip(els, els.map(lambda s: ",".join(sorted(s.split(",")))))))
+    rows = []
+    for lab, sub in (("rare-earth skeletons", d[d.has_ree.astype(bool)]), ("skeletons without a rare earth", d[~d.has_ree.astype(bool)])):
+        known_sk = set(sub[sub.group == ref]["_fam_key"])
+        t = sub[sub.group == target]
+        sk = sub.groupby(["group", "_fam_key"]).agg(systems=("_sys_key", "nunique"), compounds=("_sys_key", "size")).reset_index()
+        for g in (target, ref):
+            x = sk[sk.group == g]
+            rows.append(dict(set=lab, group=g, skeletons=len(x), mean_systems=x.systems.mean(), mean_compounds=x.compounds.mean(),
+                             median_compounds=x.compounds.median()))
+        tsk = set(t["_fam_key"])
+        rows.append(dict(set=lab, group="overlap", skeletons=len(tsk & known_sk),
+                         share_target_skeletons_in_known=len(tsk & known_sk) / max(len(tsk), 1),
+                         share_target_compounds_in_known_skeletons=float(t["_fam_key"].isin(known_sk).mean())))
+        # filling in shared skeletons only
+        sh = sk[sk._fam_key.isin(tsk & known_sk)]
+        for g in (target, ref):
+            x = sh[sh.group == g]
+            rows.append(dict(set=lab + " (shared only)", group=g, skeletons=len(x), mean_systems=x.systems.mean(), mean_compounds=x.compounds.mean()))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N20  near-hull share by rare-earth class (is a thin margin a frozen-4f feature?), and twin selection
+# --------------------------------------------------------------------------------------
+NO4F = {"Sc", "Y"}; VAL4F = {"La", "Ce", "Eu", "Gd"}
+
+
+def re_class_of(elements_str):
+    r = {e for e in elements_str.split(",") if e in REE}
+    if not r:
+        return "no rare earth"
+    if r <= NO4F:
+        return "Y/Sc only"
+    if r <= VAL4F:
+        return "4f kept only (La, Ce, Eu, Gd)"
+    if r <= F4:
+        return "frozen-4f only"
+    return "mixed classes"
+
+
+def mh_or(d, flag, outcome, strata):
+    R = S = P_R = PS_QR = Q_S = 0.0
+    for _, x in d.groupby(strata):
+        a = (x[flag] & x[outcome]).sum(); b = (x[flag] & ~x[outcome]).sum()
+        c = (~x[flag] & x[outcome]).sum(); dd = (~x[flag] & ~x[outcome]).sum(); n = a + b + c + dd
+        if n == 0 or a + b == 0 or c + dd == 0:
+            continue
+        r, s_ = a * dd / n, b * c / n; p, q = (a + dd) / n, (b + c) / n
+        R += r; S += s_; P_R += p * r; PS_QR += p * s_ + q * r; Q_S += q * s_
+    if R == 0 or S == 0:
+        return np.nan, np.nan, np.nan
+    orr = R / S; se = math.sqrt(P_R / (2 * R * R) + PS_QR / (2 * R * S) + Q_S / (2 * S * S))
+    return orr, math.exp(math.log(orr) - 1.96 * se), math.exp(math.log(orr) + 1.96 * se)
+
+
+def stability_by_re_class(mf, margin_col="e_decomp_mp", thr_meV=25.0, strata="s_n5_class"):
+    g = mf[(mf.group == "GNoME")].dropna(subset=[margin_col]).copy()
+    els = pd.Series(g["elements"].unique())
+    g["re_class"] = g["elements"].map(dict(zip(els, els.map(re_class_of))))
+    g["margin_meV"] = -1000 * g[margin_col].astype(float)
+    g["near"] = g["margin_meV"] < thr_meV
+    rows = []
+    for cl, x in g.groupby("re_class"):
+        row = dict(view="by class", re_class=cl, n=len(x), median_margin_meV=x.margin_meV.median(), share_near=x.near.mean())
+        if cl != "no rare earth":
+            y = g[g.re_class.isin([cl, "no rare earth"])].copy(); y["flag"] = y.re_class == cl
+            row["or_near_vs_no_re"], row["ci_low"], row["ci_high"] = mh_or(y, "flag", "near", strata)
+        rows.append(row)
+    # each single rare earth: all single-element compounds vs those in a Gd/Tb-type twin
+    n_re = g["elements"].map(lambda s: sum(e in REE for e in s.split(",")))
+    s1 = g[n_re == 1].copy(); s1["_re"] = s1["elements"].map(lambda s: next(e for e in s.split(",") if e in REE))
+    for e, x in s1.groupby("_re"):
+        rows.append(dict(view="single rare earth", re_class=e, n=len(x), median_margin_meV=x.margin_meV.median(), share_near=x.near.mean()))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N21  space-group matching (when space groups are available for both groups)
+# --------------------------------------------------------------------------------------
+def attach_spacegroups(mf, graw=None, lake="/root/mp_lake"):
+    """Adds 'spacegroup' from the GNoME summary file and from the MP data lake if both can be found."""
+    import glob
+    out = mf.copy(); out["spacegroup"] = np.nan; note = []
+    if graw is not None:
+        c = [k for k in graw.columns if "space" in k.lower() and "number" in k.lower()] or [k for k in graw.columns if "space" in k.lower()]
+        idc = [k for k in graw.columns if k.lower().replace(" ", "").replace("_", "") == "materialid"]
+        if c and idc:
+            m = dict(zip(graw[idc[0]].astype(str), graw[c[0]]))
+            gi = out.group == "GNoME"
+            out.loc[gi, "spacegroup"] = out.loc[gi, "gnome_id"].astype(str).map(m).values
+            note.append(f"GNoME space group from column '{c[0]}'")
+    files = [f for f in glob.glob(f"{lake}/**/*.parquet", recursive=True) if "summary" in f and "_delta_log" not in f]
+    if files:
+        import pyarrow.dataset as pads
+        t = pads.dataset(files, format="parquet").to_table(columns=["material_id", "symmetry"]).to_pandas()
+        t["sg"] = t["symmetry"].map(lambda s: (s or {}).get("number"))
+        m = dict(zip(t["material_id"].astype(str), t["sg"]))
+        mi = out.group.str.startswith("MP")
+        out.loc[mi, "spacegroup"] = out.loc[mi, "material_id"].astype(str).map(m).values
+        note.append(f"MP space group from {len(files)} lake files")
+    return out, "; ".join(note) or "no space groups found"
+
+
+# --------------------------------------------------------------------------------------
+# N22  disorder merge combined with finer strata and with chemical-system counting; mass share on the common support
+# --------------------------------------------------------------------------------------
+def disorder_extended(mf, ref="MP_known", target="GNoME"):
+    d = mf[mf.group.isin([target, ref])].copy()
+    comp = pd.Series(d["composition"].unique())
+    d["_mkey"] = d["composition"].map(dict(zip(comp, comp.map(merged_key))))
+    fa = dict(zip(comp, comp.map(lambda s: sum(ca.parse_composition(s).values()))))
+    d["Z"] = (pd.to_numeric(d["nsites"], errors="coerce") / d["composition"].map(fa)).round().astype("Int64").astype(str)
+    d["s_z"] = d["s_n5_class"] + "|" + d["crystal_system"].astype(str) + "|" + d["Z"]
+    agg = {m: "max" for m in ("has_ree", "has_f_in_core", "has_pgm")}
+    agg.update({"crm_eu_atom": "mean", "s_n5_class": "first", "s_fine": "first", "s_z": "first", "elements": "first"})
+    u = d.groupby(["group", "_mkey"]).agg(agg).reset_index()
+    for m in ("has_ree", "has_f_in_core", "has_pgm"):
+        u[m] = u[m].astype(bool)
+    rows = []
+    for strata, cut in (("s_n5_class", 100), ("s_fine", 100), ("s_z", 100)):
+        ok = rv.support_types(u, ref, cut, strata)
+        T = u[(u.group == target) & u[strata].isin(ok)]; R = u[(u.group == ref) & u[strata].isin(ok)]
+        for m in METRICS:
+            r = rv.matched_gap(T, R, m, strata)
+            if r:
+                rows.append(dict(check=f"merged sites, matched on {strata}", **r))
+    # merged sites + each merged chemical system once (all rare earths -> one symbol already merges systems; use element set of merged key)
+    u["_msys"] = u["_mkey"].map(lambda k: ",".join(sorted({p.split(":")[0] for p in k.split(";")})))
+    ok = rv.support_types(u, ref, 100, "s_n5_class")
+    v = u[u.s_n5_class.isin(ok)].copy()
+    v["_w"] = 1.0 / v.groupby(["group", "_msys"])["_msys"].transform("size")
+    for m in METRICS:
+        r = _weighted_gap_boot(v, m, "s_n5_class", "_w", "_msys", target, ref, 200, 0)
+        rows.append(dict(check="merged sites, each merged system once", **r))
+    # mass share on the common support
+    ok = rv.support_types(d, ref, 100, "s_n5_class")
+    T = d[(d.group == target) & d.s_n5_class.isin(ok)]; R = d[(d.group == ref) & d.s_n5_class.isin(ok)]
+    for m in ("crm_eu_mass", "crm_us_mass"):
+        if m in d.columns:
+            r = rv.matched_gap(T, R, m, "s_n5_class")
+            if r:
+                rows.append(dict(check="mass share, common support", **r))
+    return pd.DataFrame(rows)
+
+
+# --------------------------------------------------------------------------------------
+# N23  refining instead of mining for the rare earths (IEA 2024: China about 91% of refined magnet rare earths)
+# --------------------------------------------------------------------------------------
+def refining_sensitivity(master, summ, china_refined=0.91, ref="MP_known", target="GNoME"):
+    import crm_v3 as v3
+    s2 = summ.copy()
+    ri = s2.element.isin(REE) & s2.hhi_new.notna()
+    s2.loc[ri, "hhi_new"] = (100 * china_refined) ** 2
+    s2.loc[ri, "china_share"] = china_refined
+    s2.loc[ri, "top_share"] = china_refined
+    keep = master[master.group.isin([target, ref])][["group", "composition", "s_n5_class"]].copy()
+    uc = keep[["composition"]].drop_duplicates()
+    a = v3.add_country_metrics(uc, summ).set_index("composition"); b = v3.add_country_metrics(uc, s2).set_index("composition")
+    ok = rv.support_types(keep, ref, 100, "s_n5_class")
+    k = keep[keep.s_n5_class.isin(ok)]
+    rows = []
+    for lab, src in (("mining (paper)", a), ("refining for rare earths", b)):
+        x = k.join(src[["hhi_new", "china_frac", "conc_frac"]], on="composition")
+        T, R = x[x.group == target], x[x.group == ref]
+        for m in ("hhi_new", "china_frac", "conc_frac"):
+            r = rv.matched_gap(T, R, m, "s_n5_class")
+            if r:
+                rows.append(dict(supply_data=lab, **r))
+        rows.append(dict(supply_data=lab, metric="HHI 90th percentile of known", target=float(R.hhi_new.quantile(0.9)),
+                         ref_matched=float((T.hhi_new > R.hhi_new.quantile(0.9)).mean())))
+    return pd.DataFrame(rows)
