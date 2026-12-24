@@ -186,7 +186,7 @@ pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;pad
     <h2>How to use this page</h2>
     <div class="g"><span class="demo" aria-hidden="true"><span class="b on">On</span><span class="b">Off</span></span><span>Blue buttons change what a chart shows. Anything blue on this page can be clicked.</span></div>
     <div class="g"><span class="demo" aria-hidden="true"><svg width="62" height="26" viewBox="0 0 62 26"><rect x="0" y="3" width="44" height="8" rx="3" fill="var(--g)"/><rect x="0" y="15" width="28" height="8" rx="3" fill="var(--k)" stroke="var(--ink)" stroke-width="1.5"/><path d="M33 13l0 11 3-3 2.5 5 2-1-2.5-5 4 0z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1" stroke-linejoin="round"/></svg></span><span>Hover over or tap any bar or dot to see its exact numbers.</span></div>
-    <div class="g"><span class="demo" aria-hidden="true"><span class="tile">Tm<small>18&times;</small></span></span><span>Click any element in the periodic table to see how often GNoME uses it.</span></div>
+    <div class="g"><span class="demo" aria-hidden="true"><span class="tile">Tm<small>4.3&times;</small></span></span><span>Click any element in the periodic table to see how often GNoME uses it.</span></div>
   </div>
 </div></div>
 
@@ -211,14 +211,14 @@ pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;pad
 </div></section>
 
 <section id="elements"><div class="wrap">
-  <h2>Heavy lanthanides and platinum-group metals are the most over-used elements</h2>
-  <p class="intro">The colour shows how much more often GNoME materials contain each element than known materials do. Violet means over-used, teal means under-used. The size of each ratio depends on how the known materials are matched, so both versions are shown.</p>
+  <h2>Heavy lanthanides and several platinum-group metals are the most over-used elements</h2>
+  <p class="intro">The colour shows how much more often GNoME materials contain each element than known materials do. Violet means over-used, teal means under-used. The size of each ratio depends on how the known materials are matched. Matching by compound type, used in the paper, is shown first; matching by number of elements is the other option.</p>
   <div class="controls">
     <p class="hint">__HINT__Click any element to see its numbers. Switch the matching to compare the two methods.</p>
     <div class="ctl"><span class="ctl-label" id="lab-pt">Known materials matched by</span>
       <div class="seg" role="group" aria-labelledby="lab-pt" data-ctl="pt">
-        <button type="button" data-v="n" aria-pressed="true">Number of elements</button>
-        <button type="button" data-v="t" aria-pressed="false">Compound type</button>
+        <button type="button" data-v="t" aria-pressed="true">Compound type</button>
+        <button type="button" data-v="n" aria-pressed="false">Number of elements</button>
       </div></div>
   </div>
   <div class="grid2">
@@ -327,6 +327,70 @@ pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;pad
 <section id="revision"><div class="wrap">
   <h2>What the second revision added</h2>
   <p class="intro">For the RSC Advances review we ran 30 more checks on the same data (notebook Level 6, files N1 to N30 in <code>results/</code>). The main findings:</p>
+  <div class="panel"><svg viewBox="0 0 640 466" role="img" aria-label="Over-use ratio of each rare earth, grouped by how its 4f electrons are treated" style="width:100%;max-width:640px;height:auto;font:13px system-ui,sans-serif">
+<line x1="150.0" y1="24" x2="150.0" y2="432" stroke="var(--line,#ccc)" stroke-width="0.6"/>
+<text x="150.0" y="448" text-anchor="middle" fill="var(--muted,#666)">0.25&#215;</text>
+<line x1="228.3" y1="24" x2="228.3" y2="432" stroke="var(--line,#ccc)" stroke-width="0.6"/>
+<text x="228.3" y="448" text-anchor="middle" fill="var(--muted,#666)">0.5&#215;</text>
+<line x1="306.7" y1="24" x2="306.7" y2="432" stroke="var(--line,#ccc)" stroke-width="1.6"/>
+<text x="306.7" y="448" text-anchor="middle" fill="var(--muted,#666)">1&#215;</text>
+<line x1="385.0" y1="24" x2="385.0" y2="432" stroke="var(--line,#ccc)" stroke-width="0.6"/>
+<text x="385.0" y="448" text-anchor="middle" fill="var(--muted,#666)">2&#215;</text>
+<line x1="463.3" y1="24" x2="463.3" y2="432" stroke="var(--line,#ccc)" stroke-width="0.6"/>
+<text x="463.3" y="448" text-anchor="middle" fill="var(--muted,#666)">4&#215;</text>
+<line x1="541.7" y1="24" x2="541.7" y2="432" stroke="var(--line,#ccc)" stroke-width="0.6"/>
+<text x="541.7" y="448" text-anchor="middle" fill="var(--muted,#666)">8&#215;</text>
+<line x1="620.0" y1="24" x2="620.0" y2="432" stroke="var(--line,#ccc)" stroke-width="0.6"/>
+<text x="620.0" y="448" text-anchor="middle" fill="var(--muted,#666)">16&#215;</text>
+<text x="8" y="45" font-weight="600" fill="var(--ink,#222)">no 4f</text>
+<text x="142" y="67" text-anchor="end" fill="var(--ink,#222)">Sc</text>
+<rect x="306.7" y="56" width="106.9" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Sc: 2.57&#215; (95% CI 1.56 to 4.33)</title></rect>
+<line x1="357.1" y1="63.0" x2="472.3" y2="63.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="89" text-anchor="end" fill="var(--ink,#222)">Y</text>
+<rect x="306.7" y="78" width="155.4" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Y: 3.95&#215; (95% CI 2.56 to 5.72)</title></rect>
+<line x1="412.9" y1="85.0" x2="503.9" y2="85.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="8" y="111" font-weight="600" fill="var(--ink,#222)">4f in valence</text>
+<text x="142" y="133" text-anchor="end" fill="var(--ink,#222)">La</text>
+<rect x="306.7" y="122" width="22.1" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>La: 1.22&#215; (95% CI 0.91 to 1.74)</title></rect>
+<line x1="295.7" y1="129.0" x2="369.1" y2="129.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="155" text-anchor="end" fill="var(--ink,#222)">Ce</text>
+<rect x="252.6" y="144" width="54.1" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Ce: 0.62&#215; (95% CI 0.47 to 0.91)</title></rect>
+<line x1="221.0" y1="151.0" x2="295.9" y2="151.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="177" text-anchor="end" fill="var(--ink,#222)">Eu</text>
+<rect x="306.7" y="166" width="6.8" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Eu: 1.06&#215; (95% CI 0.70 to 1.93)</title></rect>
+<line x1="266.6" y1="173.0" x2="381.2" y2="173.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="199" text-anchor="end" fill="var(--ink,#222)">Gd</text>
+<rect x="267.6" y="188" width="39.1" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Gd: 0.71&#215; (95% CI 0.46 to 1.21)</title></rect>
+<line x1="217.9" y1="195.0" x2="328.2" y2="195.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="8" y="221" font-weight="600" fill="var(--ink,#222)">4f frozen in core</text>
+<text x="142" y="243" text-anchor="end" fill="var(--ink,#222)">Pr</text>
+<rect x="306.7" y="232" width="73.0" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Pr: 1.91&#215; (95% CI 1.33 to 3.03)</title></rect>
+<line x1="338.8" y1="239.0" x2="431.9" y2="239.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="265" text-anchor="end" fill="var(--ink,#222)">Nd</text>
+<rect x="306.7" y="254" width="115.0" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Nd: 2.77&#215; (95% CI 1.97 to 4.33)</title></rect>
+<line x1="383.4" y1="261.0" x2="472.4" y2="261.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="287" text-anchor="end" fill="var(--ink,#222)">Sm</text>
+<rect x="306.7" y="276" width="44.6" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Sm: 1.48&#215; (95% CI 0.98 to 2.71)</title></rect>
+<line x1="304.8" y1="283.0" x2="419.4" y2="283.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="309" text-anchor="end" fill="var(--ink,#222)">Tb</text>
+<rect x="306.7" y="298" width="137.4" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Tb: 3.37&#215; (95% CI 2.44 to 5.01)</title></rect>
+<line x1="407.3" y1="305.0" x2="488.7" y2="305.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="331" text-anchor="end" fill="var(--ink,#222)">Dy</text>
+<rect x="306.7" y="320" width="146.7" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Dy: 3.66&#215; (95% CI 2.53 to 6.61)</title></rect>
+<line x1="411.4" y1="327.0" x2="520.1" y2="327.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="353" text-anchor="end" fill="var(--ink,#222)">Ho</text>
+<rect x="306.7" y="342" width="173.8" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Ho: 4.65&#215; (95% CI 3.20 to 8.09)</title></rect>
+<line x1="438.0" y1="349.0" x2="543.0" y2="349.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="375" text-anchor="end" fill="var(--ink,#222)">Er</text>
+<rect x="306.7" y="364" width="156.4" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Er: 3.99&#215; (95% CI 2.70 to 6.91)</title></rect>
+<line x1="418.8" y1="371.0" x2="525.2" y2="371.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="397" text-anchor="end" fill="var(--ink,#222)">Tm</text>
+<rect x="306.7" y="386" width="163.7" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Tm: 4.26&#215; (95% CI 2.63 to 7.65)</title></rect>
+<line x1="415.9" y1="393.0" x2="536.6" y2="393.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="142" y="419" text-anchor="end" fill="var(--ink,#222)">Lu</text>
+<rect x="306.7" y="408" width="183.1" height="14" rx="2" fill="var(--g,#6d4bd8)"><title>Lu: 5.06&#215; (95% CI 2.83 to 10.86)</title></rect>
+<line x1="424.3" y1="415.0" x2="576.2" y2="415.0" stroke="var(--ink,#222)" stroke-width="1.2"/>
+<text x="385" y="464" text-anchor="middle" fill="var(--muted,#666)">times as often as in known materials (matched by compound type, log scale)</text></svg><p class="note">Rare earths grouped by how their 4f electrons are treated in the calculation. Lines show 95% intervals. Pm and Yb are left out. This chart matches Fig. 6 of the paper.</p></div>
   <ul class="limits">
     <li>The rare-earth gap stays positive with finer compound types (+0.220), with matching by compound type and space group (+0.206, where space groups can be matched), against known materials on the hull (+0.261) and when each chemical system counts once (+0.191).</li>
     <li>It falls to +0.099 when compounds that differ only in their rare earths are merged, and it disappears when all rare earths are treated as one element. Merging 3d transition-metal sites the same way leaves it unchanged (+0.270).</li>
@@ -379,7 +443,7 @@ const SHORT = {has_ree:'Rare earths', has_f_in_core:'Frozen-4f lanthanides', has
 const GLAB = {MP_known:'Known materials', MP_theoretical:'Computed MP entries', EXT_CODED:'Other databases', GNoME:'GNoME', EXT_MP:'External, MP IDs'};
 const GCOL = {GNoME:'--g', MP_known:'--k', MP_theoretical:'--c', EXT_CODED:'--o'};
 const wOf = id => Math.max(300, Math.round(document.getElementById(id).clientWidth));
-const S = {ref:'MP_known', pt:'n', dec:'a', hull:'mp', app:'cathode', egm:'n', rule:'base', el:'Tm'};
+const S = {ref:'MP_known', pt:'t', dec:'a', hull:'mp', app:'cathode', egm:'n', rule:'base', el:'Tm'};
 
 /* hint icon */
 const HINT = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.5v7.2l-1.3-1.3a1.1 1.1 0 0 0-1.6 1.6l3.6 3.7c.6.6 1.4 1 2.3 1h1.8a3 3 0 0 0 3-3V6.9a1 1 0 0 0-2 0v-.6a1 1 0 0 0-2 0V6a1 1 0 0 0-2 0V1.5a1 1 0 0 0-2 0z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
