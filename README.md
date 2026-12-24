@@ -33,13 +33,30 @@ Other results (all in `results/`):
   but with compound-type matching the gaps are much smaller. In most shortlists, candidates with fewer critical
   elements reach similar predicted performance; lithium cathodes are the exception (median 442 vs 186 Wh/kg).
 
-### Checks added in revision (10 October 2026)
+### Checks added in the first revision (10 October 2026)
 
 Level 5 of the notebook (files `R1` to `R8` in `results/`) tests the main result in eight ways. It holds without the
 thin 4-element metal-only type (rare-earth gap +0.301), with near-copies resampled together (95% CI 0.215 to 0.328),
 and after removing duplicates or radioactive elements. Some results are smaller with stricter matching: the
 largest element ratios fall sharply, shortlist gaps shrink, and for cathodes close alternatives of the same compound type are
 often missing.
+
+### Checks added for the RSC Advances review (December 2026)
+
+Level 6 of the notebook (files `N1` to `N9` in `results/`) adds chemistry and counting checks:
+
+- The rare-earth gap remains with finer compound types (+0.220; anion families and metal-only sub-types) and
+  against known materials that lie on the MP hull (+0.261).
+- It comes from **many more compounds within each rare-earth chemical system**. Counted once per chemical system,
+  GNoME has rare earths in the same share of systems as known materials (23%; gap −0.004). With ordered versions of
+  one disordered phase counted once, the gap is +0.099.
+- The over-used rare earths are those treated as simple trivalent ions in the calculations: Y (no 4f electrons,
+  ratio 4.0) and the frozen-4f lanthanides. La, Ce, Eu and Gd, computed with their 4f electrons, are not over-used.
+- In the largest type (4-element metal-only), the excess sits in compounds of metals only, for which only 14 known
+  compounds exist.
+- The platinum-group gap survives the merging of near-copies (+0.20) but is close to zero against other databases.
+- Screening lanes (hold / supply flag / pass) cost less than 5% of predicted zT for thermoelectrics but up to 44% of
+  predicted energy density for some cathodes.
 
 The limits of the study are listed in the paper and in [`docs/LIMITS.md`](docs/LIMITS.md).
 

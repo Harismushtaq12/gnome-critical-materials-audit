@@ -1,0 +1,15 @@
+pair,group,templates_with_either,only_a,only_b,both
+Tb vs Gd,GNoME,17488,15340,1355,793
+Tb vs Gd,known,1160,440,299,421
+Ho vs Y,GNoME,23592,8907,8090,6595
+Ho vs Y,known,1314,234,501,579
+Dy vs Y,GNoME,22794,8109,8471,6214
+Dy vs Y,known,1358,278,500,580
+Er vs Y,GNoME,23612,8927,8623,6062
+Er vs Y,known,1357,277,496,584
+Nd vs La,GNoME,21561,9997,7214,4350
+Nd vs La,known,1851,485,736,630
+Sm vs Gd,GNoME,7365,5217,1660,488
+Sm vs Gd,known,1216,496,268,452
+Lu vs Y,GNoME,21633,6948,10929,3756
+Lu vs Y,known,1265,185,678,402

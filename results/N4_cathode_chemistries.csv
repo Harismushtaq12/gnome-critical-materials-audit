@@ -1,0 +1,143 @@
+conf_min,same_type,tolerance,subset,chemistry,high_risk_n,with_alt_below,share_with_alt_below
+0.5,False,0.1,Al,chalcogenide,61,61,1.0
+0.5,False,0.1,Al,nitride,1,1,1.0
+0.5,False,0.1,Al,other,3702,3702,1.0
+0.5,False,0.1,Al,other halide,56,56,1.0
+0.5,False,0.1,Al,oxide,2,2,1.0
+0.5,False,0.1,Al,silicate,1,1,1.0
+0.5,False,0.1,Ca,chalcogenide,1,1,1.0
+0.5,False,0.1,Ca,other,5,5,1.0
+0.5,False,0.1,Ca,other halide,1,1,1.0
+0.5,False,0.1,Ca,oxide,1,1,1.0
+0.5,False,0.1,Cs,chalcogenide,1,1,1.0
+0.5,False,0.1,Cs,other,413,413,1.0
+0.5,False,0.1,Cs,other halide,1,1,1.0
+0.5,False,0.1,Cs,oxide,3,3,1.0
+0.5,False,0.1,K,chalcogenide,3,3,1.0
+0.5,False,0.1,K,nitride,1,1,1.0
+0.5,False,0.1,K,other,227,227,1.0
+0.5,False,0.1,K,oxide,3,3,1.0
+0.5,False,0.1,Li,chalcogenide,5,5,1.0
+0.5,False,0.1,Li,fluoride,1,1,1.0
+0.5,False,0.1,Li,nitride,2,2,1.0
+0.5,False,0.1,Li,other,4,4,1.0
+0.5,False,0.1,Li,oxide,11,10,0.9090909090909091
+0.5,False,0.1,Mg,other,349,323,0.9255014326647565
+0.5,False,0.1,Mg,oxide,1,1,1.0
+0.5,False,0.1,Na,chalcogenide,3,3,1.0
+0.5,False,0.1,Na,other,113,109,0.9646017699115044
+0.5,False,0.1,Na,oxide,1,1,1.0
+0.5,False,0.1,Rb,borate,1,1,1.0
+0.5,False,0.1,Rb,chalcogenide,6,6,1.0
+0.5,False,0.1,Rb,nitride,1,1,1.0
+0.5,False,0.1,Rb,other,228,228,1.0
+0.5,False,0.1,Rb,oxide,11,11,1.0
+0.5,False,0.1,Y,chalcogenide,19,19,1.0
+0.5,False,0.1,Y,other,366,366,1.0
+0.5,False,0.1,Y,other halide,87,87,1.0
+0.5,False,0.1,Y,oxide,7,7,1.0
+0.5,True,0.1,Al,chalcogenide,61,47,0.7704918032786885
+0.5,True,0.1,Al,nitride,1,1,1.0
+0.5,True,0.1,Al,other,3702,3547,0.9581307401404646
+0.5,True,0.1,Al,other halide,56,47,0.8392857142857143
+0.5,True,0.1,Al,oxide,2,2,1.0
+0.5,True,0.1,Al,silicate,1,1,1.0
+0.5,True,0.1,Ca,chalcogenide,1,0,0.0
+0.5,True,0.1,Ca,other,5,0,0.0
+0.5,True,0.1,Ca,other halide,1,1,1.0
+0.5,True,0.1,Ca,oxide,1,1,1.0
+0.5,True,0.1,Cs,chalcogenide,1,1,1.0
+0.5,True,0.1,Cs,other,413,242,0.585956416464891
+0.5,True,0.1,Cs,other halide,1,1,1.0
+0.5,True,0.1,Cs,oxide,3,3,1.0
+0.5,True,0.1,K,chalcogenide,3,3,1.0
+0.5,True,0.1,K,nitride,1,1,1.0
+0.5,True,0.1,K,other,227,39,0.17180616740088106
+0.5,True,0.1,K,oxide,3,3,1.0
+0.5,True,0.1,Li,chalcogenide,5,5,1.0
+0.5,True,0.1,Li,fluoride,1,1,1.0
+0.5,True,0.1,Li,nitride,2,2,1.0
+0.5,True,0.1,Li,other,4,0,0.0
+0.5,True,0.1,Li,oxide,11,9,0.8181818181818182
+0.5,True,0.1,Mg,other,349,18,0.05157593123209169
+0.5,True,0.1,Mg,oxide,1,1,1.0
+0.5,True,0.1,Na,chalcogenide,3,3,1.0
+0.5,True,0.1,Na,other,113,27,0.23893805309734514
+0.5,True,0.1,Na,oxide,1,1,1.0
+0.5,True,0.1,Rb,borate,1,1,1.0
+0.5,True,0.1,Rb,chalcogenide,6,6,1.0
+0.5,True,0.1,Rb,nitride,1,1,1.0
+0.5,True,0.1,Rb,other,228,160,0.7017543859649122
+0.5,True,0.1,Rb,oxide,11,11,1.0
+0.5,True,0.1,Y,chalcogenide,19,10,0.5263157894736842
+0.5,True,0.1,Y,other,366,147,0.4016393442622951
+0.5,True,0.1,Y,other halide,87,84,0.9655172413793104
+0.5,True,0.1,Y,oxide,7,7,1.0
+0.9,False,0.1,Al,chalcogenide,1,1,1.0
+0.9,False,0.1,Al,nitride,1,1,1.0
+0.9,False,0.1,Al,other,70,36,0.5142857142857142
+0.9,False,0.1,Al,other halide,5,4,0.8
+0.9,False,0.1,Al,silicate,1,1,1.0
+0.9,False,0.1,Cs,other,6,6,1.0
+0.9,False,0.1,Cs,oxide,2,2,1.0
+0.9,False,0.1,K,chalcogenide,1,1,1.0
+0.9,False,0.1,K,other,24,21,0.875
+0.9,False,0.1,Mg,other,4,4,1.0
+0.9,False,0.1,Na,chalcogenide,1,0,0.0
+0.9,False,0.1,Rb,borate,1,1,1.0
+0.9,False,0.1,Rb,chalcogenide,5,5,1.0
+0.9,False,0.1,Rb,nitride,1,1,1.0
+0.9,False,0.1,Rb,other,127,127,1.0
+0.9,False,0.1,Rb,oxide,4,4,1.0
+0.9,False,0.1,Y,chalcogenide,1,1,1.0
+0.9,False,0.1,Y,other,16,16,1.0
+0.9,False,0.1,Y,other halide,11,10,0.9090909090909091
+0.9,True,0.1,Al,chalcogenide,1,0,0.0
+0.9,True,0.1,Al,nitride,1,0,0.0
+0.9,True,0.1,Al,other,70,18,0.2571428571428571
+0.9,True,0.1,Al,other halide,5,2,0.4
+0.9,True,0.1,Al,silicate,1,0,0.0
+0.9,True,0.1,Cs,other,6,0,0.0
+0.9,True,0.1,Cs,oxide,2,2,1.0
+0.9,True,0.1,K,chalcogenide,1,0,0.0
+0.9,True,0.1,K,other,24,0,0.0
+0.9,True,0.1,Mg,other,4,0,0.0
+0.9,True,0.1,Na,chalcogenide,1,0,0.0
+0.9,True,0.1,Rb,borate,1,1,1.0
+0.9,True,0.1,Rb,chalcogenide,5,5,1.0
+0.9,True,0.1,Rb,nitride,1,1,1.0
+0.9,True,0.1,Rb,other,127,45,0.3543307086614173
+0.9,True,0.1,Rb,oxide,4,4,1.0
+0.9,True,0.1,Y,chalcogenide,1,0,0.0
+0.9,True,0.1,Y,other,16,0,0.0
+0.9,True,0.1,Y,other halide,11,10,0.9090909090909091
+0.5,False,0.1,all ions,borate,1,1,1.0
+0.5,False,0.1,all ions,chalcogenide,99,99,1.0
+0.5,False,0.1,all ions,fluoride,1,1,1.0
+0.5,False,0.1,all ions,nitride,5,5,1.0
+0.5,False,0.1,all ions,other,5407,5377,0.9944516367671536
+0.5,False,0.1,all ions,other halide,145,145,1.0
+0.5,False,0.1,all ions,oxide,40,39,0.975
+0.5,False,0.1,all ions,silicate,1,1,1.0
+0.5,True,0.1,all ions,borate,1,1,1.0
+0.5,True,0.1,all ions,chalcogenide,99,75,0.7575757575757576
+0.5,True,0.1,all ions,fluoride,1,1,1.0
+0.5,True,0.1,all ions,nitride,5,5,1.0
+0.5,True,0.1,all ions,other,5407,4180,0.773071943776586
+0.5,True,0.1,all ions,other halide,145,133,0.9172413793103448
+0.5,True,0.1,all ions,oxide,40,38,0.95
+0.5,True,0.1,all ions,silicate,1,1,1.0
+0.9,False,0.1,all ions,borate,1,1,1.0
+0.9,False,0.1,all ions,chalcogenide,9,8,0.8888888888888888
+0.9,False,0.1,all ions,nitride,2,2,1.0
+0.9,False,0.1,all ions,other,247,210,0.8502024291497976
+0.9,False,0.1,all ions,other halide,16,14,0.875
+0.9,False,0.1,all ions,oxide,6,6,1.0
+0.9,False,0.1,all ions,silicate,1,1,1.0
+0.9,True,0.1,all ions,borate,1,1,1.0
+0.9,True,0.1,all ions,chalcogenide,9,5,0.5555555555555556
+0.9,True,0.1,all ions,nitride,2,1,0.5
+0.9,True,0.1,all ions,other,247,63,0.2550607287449393
+0.9,True,0.1,all ions,other halide,16,12,0.75
+0.9,True,0.1,all ions,oxide,6,6,1.0
+0.9,True,0.1,all ions,silicate,1,0,0.0
